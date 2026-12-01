@@ -6,7 +6,9 @@
     "mins": 4,
     "product": "p3",
     "excerpt": "Most failed prints fail in the first minute. Five checks that fix bed adhesion for good.",
-    "body": "<p>If the first layer is wrong, nothing above it can be right. Before you change anything else, get these five things in order.</p><h2>1. Clean the bed</h2><p>Fingerprints are the most common cause of parts lifting. Wipe a PEI sheet with isopropyl alcohol before each print, and wash it with dish soap every few weeks.</p><h2>2. Level, then set the Z offset</h2><p>Levelling makes the bed parallel to the nozzle. The Z offset sets how close it is. A good first line is slightly flattened, with no gaps between lines and no ridges.</p><h2>3. Slow down</h2><p>Print the first layer at 20 to 25 mm/s. Speed is the enemy of adhesion.</p><h2>4. Use the right temperatures</h2><p>For PLA, start with a 60 °C bed and the nozzle 5 °C hotter than usual for the first layer.</p><h2>5. Let it cool before removal</h2><p>On a spring-steel PEI plate, parts release on their own as the bed cools. If you have to pry, the bed was too hot or the Z offset too low.</p>"
+    "body": "<p>If the first layer is wrong, nothing above it can be right. Before you change anything else, get these five things in order.</p><h2>1. Clean the bed</h2><p>Fingerprints are the most common cause of parts lifting. Wipe a PEI sheet with isopropyl alcohol before each print, and wash it with dish soap every few weeks.</p><h2>2. Level, then set the Z offset</h2><p>Levelling makes the bed parallel to the nozzle. The Z offset sets how close it is. A good first line is slightly flattened, with no gaps between lines and no ridges.</p><h2>3. Slow down</h2><p>Print the first layer at 20 to 25 mm/s. Speed is the enemy of adhesion.</p><h2>4. Use the right temperatures</h2><p>For PLA, start with a 60 °C bed and the nozzle 5 °C hotter than usual for the first layer.</p><h2>5. Let it cool before removal</h2><p>On a spring-steel PEI plate, parts release on their own as the bed cools. If you have to pry, the bed was too hot or the Z offset too low.</p>",
+    "cover": "printing-vase",
+    "coverAlt": "A printer laying down the first layers of a red print on a blue build plate"
   },
   {
     "slug": "pla-petg-tpu",
@@ -15,7 +17,9 @@
     "mins": 5,
     "product": "p2",
     "excerpt": "A plain comparison of the three filaments most makers use, and when each one is the right call.",
-    "body": "<p>Three filaments cover almost everything printed at home. Here is when to use each one.</p><h2>PLA: the default</h2><p>Easy to print, stiff and precise. Use it for models, organizers, vases and prototypes. Avoid it for anything that sits in a hot car or holds a load for a long time.</p><h2>PETG: tougher and heat resistant</h2><p>Slightly flexible, much tougher and fine up to about 75 °C. Use it for brackets, clips and outdoor parts. It strings more, so dry it and tune retraction.</p><h2>TPU: flexible</h2><p>Rubber-like and almost unbreakable. Use it for phone cases, gaskets and feet. It prints best on a direct drive extruder, slowly, with little or no retraction.</p><h2>Quick rule</h2><p>Start with PLA. Switch to PETG when the part needs to survive heat or impact, and to TPU when it needs to bend.</p>"
+    "body": "<p>Three filaments cover almost everything printed at home. Here is when to use each one.</p><h2>PLA: the default</h2><p>Easy to print, stiff and precise. Use it for models, organizers, vases and prototypes. Avoid it for anything that sits in a hot car or holds a load for a long time.</p><h2>PETG: tougher and heat resistant</h2><p>Slightly flexible, much tougher and fine up to about 75 °C. Use it for brackets, clips and outdoor parts. It strings more, so dry it and tune retraction.</p><h2>TPU: flexible</h2><p>Rubber-like and almost unbreakable. Use it for phone cases, gaskets and feet. It prints best on a direct drive extruder, slowly, with little or no retraction.</p><h2>Quick rule</h2><p>Start with PLA. Switch to PETG when the part needs to survive heat or impact, and to TPU when it needs to bend.</p>",
+    "cover": "spool-green",
+    "coverAlt": "A spool of green filament on a printed spool holder"
   },
   {
     "slug": "when-to-replace-your-nozzle",
@@ -24,6 +28,8 @@
     "mins": 3,
     "product": "p1",
     "excerpt": "Nozzles wear out quietly. Four signs that yours is done, and how to swap it safely.",
-    "body": "<p>A brass nozzle can print hundreds of hours of PLA, but abrasive filaments wear one out in days. These are the signs.</p><h2>Signs of a worn nozzle</h2><ul><li>Thin, under-extruded lines even after calibration</li><li>Blobs and stringing that tuning won't fix</li><li>Fine details that used to be sharp now look soft</li><li>A visibly widened or flattened tip</li></ul><h2>How to swap it</h2><p>Heat the hot end to printing temperature, hold the heater block with a wrench and unscrew the nozzle. Screw the new one in by hand, then tighten it a quarter turn while hot. Never tighten a cold nozzle: the threads can strip or leak.</p><h2>Keep spares</h2><p>Keep a few spare 0.4 mm nozzles, plus a 0.6 mm one for faster drafts.</p>"
+    "body": "<p>A brass nozzle can print hundreds of hours of PLA, but abrasive filaments wear one out in days. These are the signs.</p><h2>Signs of a worn nozzle</h2><ul><li>Thin, under-extruded lines even after calibration</li><li>Blobs and stringing that tuning won't fix</li><li>Fine details that used to be sharp now look soft</li><li>A visibly widened or flattened tip</li></ul><h2>How to swap it</h2><p>Heat the hot end to printing temperature, hold the heater block with a wrench and unscrew the nozzle. Screw the new one in by hand, then tighten it a quarter turn while hot. Never tighten a cold nozzle: the threads can strip or leak.</p><h2>Keep spares</h2><p>Keep a few spare 0.4 mm nozzles, plus a 0.6 mm one for faster drafts.</p>",
+    "cover": "nozzle-closeup",
+    "coverAlt": "Close-up of a print head nozzle above a glass build plate"
   }
 ]

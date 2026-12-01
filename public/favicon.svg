@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#12263A"/>
-  <path d="M25.5 4h13v6.5l-3.6 5.5h-5.8l-3.6-5.5z" fill="#EAF0F4"/>
-  <path d="M29.6 16h4.8L32 19.4z" fill="#FF9A5C"/>
-  <path d="M32 21.5 49.5 31.3 32 41.1 14.5 31.3z" fill="#FF8A4C"/>
-  <path d="M14.5 31.3 32 41.1v18L14.5 49.3z" fill="#13B9CC"/>
-  <path d="M49.5 31.3 32 41.1v18l17.5-9.8z" fill="#00869A"/>
-  <path d="M14.5 36.2 32 46l17.5-9.8M14.5 41 32 50.8 49.5 41M14.5 45.8 32 55.6l17.5-9.8" fill="none" stroke="#12263A" stroke-opacity=".32" stroke-width="1.3"/>
-  <path d="M32 21.5 49.5 31.3 32 41.1 14.5 31.3z" fill="none" stroke="#FFD3B5" stroke-width="1" stroke-opacity=".7"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64.0 64" ><rect width="64" height="64" rx="14" fill="#0E2233"/><g transform="translate(32 33) scale(.74) translate(-32 -32)"><path d="M32.00 5.60 L53.30 17.90 L32.00 30.20 L10.70 17.90 Z" fill="#FF6A3D"/><path d="M8.62 19.70 L30.80 32.51 L30.80 39.51 L8.62 26.70 Z" fill="#17B3C4"/><path d="M33.20 32.51 L55.38 19.70 L55.38 26.70 L33.20 39.51 Z" fill="#0A8C9C"/><path d="M8.62 29.10 L30.80 41.91 L30.80 48.91 L8.62 36.10 Z" fill="#17B3C4"/><path d="M33.20 41.91 L55.38 29.10 L55.38 36.10 L33.20 48.91 Z" fill="#0A8C9C"/><path d="M8.62 38.50 L30.80 51.31 L30.80 58.31 L8.62 45.50 Z" fill="#17B3C4"/><path d="M33.20 51.31 L55.38 38.50 L55.38 45.50 L33.20 58.31 Z" fill="#0A8C9C"/></g></svg>

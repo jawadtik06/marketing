@@ -72,7 +72,7 @@ function render(req, res, name, vars = {}, status = 200) {
   const all = {
     title: '3Dway | 3D printing templates and printer parts',
     description: 'Tested, ready-to-print 3D templates and reliable 3D printer parts. Files arrive by email right after payment.',
-    canonical: BASE + req.path, base: BASE, ogType: 'website', year: new Date().getFullYear(),
+    canonical: BASE + req.path, base: BASE, ogType: 'website', ogImage: BASE + '/og-image.jpg', year: new Date().getFullYear(),
     email: C.email, phone: C.phone, phoneHref: String(C.phone || '').replace(/[^+\d]/g, ''), address: C.address, hours: C.hours,
     company: C.company, host: C.host, vatNote: S.vatNote, currency: S.currency, freeShip: S.freeShippingOver, shipFee: S.shippingFee,
     promoCode: S.promoCode, promoPercent: S.promoPercent, page: name, ...vars
@@ -84,17 +84,47 @@ function render(req, res, name, vars = {}, status = 200) {
   res.status(status).type('html').send(html);
 }
 
+// ---------- Photos: public/img/<key>-640.webp and -1280.webp ----------
+const srcsetOf = (k) => `/img/${k}-640.webp 640w, /img/${k}-1280.webp 1280w`;
+function photo(ph, { cls = '', sizes = '100vw', eager = false, w = 640 } = {}) {
+  if (!ph) return '';
+  return `<img${cls ? ` class="${cls}"` : ''} src="/img/${escH(ph.src)}-${w}.webp" srcset="${srcsetOf(escH(ph.src))}" sizes="${sizes}" alt="${escH(ph.alt || '')}"${ph.pos ? ` style="object-position:${escH(ph.pos)}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+const credits = () => Object.fromEntries(read('credits.json', []).map((c) => [c.key, c]));
+const creditLine = (c) => c ? `Photo: ${c.artist}, ${c.license}` : '';
 function cardHtml(p, S) {
-  const a = avgOf(p);
-  return `<article class="card"><a class="thumb" href="${productUrl(p)}" style="--c:${escH(p.color)}" aria-label="${escH(p.name)}"><span class="art" data-art="${escH(p.id)}"></span>${p.badge ? `<span class="tag">${escH(p.badge)}</span>` : ''}</a>
-  <div class="info"><span class="kind${p.type === 'digital' ? '' : ' ship'}">${p.type === 'digital' ? 'Digital file' : 'Ships to you'}</span>
+  const a = avgOf(p), media = `<span class="art" data-art="${escH(p.id)}"></span>`;
+  return `<article class="card"><a class="thumb" href="${productUrl(p)}" style="--c:${escH(p.color)}" tabindex="-1" aria-hidden="true">${media}${p.badge ? `<span class="tag" data-b="${escH(p.badge)}">${escH(p.badge)}</span>` : ''}</a>
+  <div class="info"><span class="kind${p.type === 'digital' ? '' : ' ship'}">${p.type === 'digital' ? 'Digital file · STL / 3MF' : 'Printer part · ships to you'}</span>
   <h3><a href="${productUrl(p)}">${escH(p.name)}</a></h3>
   <div class="stars" aria-label="${a.toFixed(1)} out of 5">${starsOf(a)}<i>${p.reviews.length ? `(${p.reviews.length})` : 'No reviews yet'}</i></div>
   <div class="row"><div class="price">${S.currency}${p.price.toFixed(2)}${p.oldPrice ? `<s>${S.currency}${p.oldPrice.toFixed(2)}</s>` : ''}</div>
   <button class="add" data-add="${escH(p.id)}" aria-label="Add ${escH(p.name)} to cart"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>`;
 }
+function guideCard(x, first) {
+  return `<a class="gcard" href="/blog/${escH(x.slug)}"><div class="gimg">${x.cover ? photo({ src: x.cover, alt: x.coverAlt }, { sizes: first ? '(max-width:960px) 100vw, 700px' : '(max-width:720px) 100vw, 400px' }) : ''}</div>
+  <div><p class="note"><time datetime="${escH(x.date)}">${fmtDate(x.date)}</time> · ${x.mins} min read</p><h3>${escH(x.title)}</h3><p>${escH(x.excerpt)}</p></div></a>`;
+}
 
-app.get('/', (req, res) => render(req, res, 'home'));
+app.get('/', (req, res) => {
+  const db = read('products.json', { settings: {}, products: [] }), S = db.settings, posts = read('posts.json', []);
+  const all = db.products.flatMap((p) => p.reviews.map((r) => ({ ...r, p })));
+  const avg = all.length ? all.reduce((a, r) => a + r.rating, 0) / all.length : 0;
+  const feat = [...db.products].sort((a, b) => (!!b.badge - !!a.badge) || (b.reviews.length - a.reviews.length)).slice(0, 4);
+  const hp = db.products.find((p) => p.id === 't3') || db.products[0];
+  const count = (c) => db.products.filter((p) => p.category === c).length;
+  render(req, res, 'home', {
+    featuredHtml: feat.map((p) => cardHtml(p, S)).join(''),
+    reviewsHtml: all.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8).map((r) => `<figure class="rev"><div class="stars" aria-label="${r.rating} out of 5">${starsOf(r.rating)}</div>
+      <p>${escH(r.text)}</p><footer><span class="av" aria-hidden="true">${escH(r.name.trim()[0] || '?')}</span><span><b>${escH(r.name)}</b><a href="${productUrl(r.p)}">${escH(r.p.name)}</a></span></footer></figure>`).join('') || '<p class="note">No reviews yet.</p>',
+    guidesHtml: posts.slice(0, 3).map((x) => guideCard(x)).join(''),
+    avgAll: avg.toFixed(1), starsAll: starsOf(avg), reviewTotal: all.length, productTotal: db.products.length,
+    tplCount: count('3D Templates'), partCount: count('Printer Parts'),
+    hpUrl: productUrl(hp), hpName: hp.name, hpPrice: S.currency + hp.price.toFixed(2), hpId: hp.id,
+    heroCredit: creditLine(credits()['hero-workbench'])
+  });
+});
+
 app.get('/shop', (req, res) => {
   const db = read('products.json', { categories: [] });
   const cat = db.categories.includes(req.query.cat) ? req.query.cat : '';
@@ -148,22 +178,27 @@ app.get('/privacy', (req, res) => render(req, res, 'privacy', { title: 'Privacy 
 app.get('/blog', (req, res) => {
   const posts = read('posts.json', []);
   render(req, res, 'blog', { title: 'Blog | 3Dway', description: 'Printing guides and tips from the 3Dway workshop.',
-    postsHtml: posts.map((x) => `<article class="post-card"><a class="thumb" href="/blog/${escH(x.slug)}" aria-hidden="true" tabindex="-1"><span class="art" data-art="${escH(x.product)}" data-view="bed"></span></a>
-      <div><time datetime="${escH(x.date)}">${fmtDate(x.date)}</time> <span class="note">${x.mins} min read</span><h2><a href="/blog/${escH(x.slug)}">${escH(x.title)}</a></h2><p>${escH(x.excerpt)}</p><a class="more" href="/blog/${escH(x.slug)}">Read the guide</a></div></article>`).join('') });
+    postsHtml: posts.map((x, i) => guideCard(x, i === 0)).join('') });
 });
 app.get('/blog/:slug', (req, res) => {
   const posts = read('posts.json', []), x = posts.find((q) => q.slug === req.params.slug);
   if (!x) return render(req, res, '404', { title: 'Page not found | 3Dway' }, 404);
   const db = read('products.json', { settings: {}, products: [] }), p = db.products.find((q) => q.id === x.product);
   render(req, res, 'post', { title: `${x.title} | 3Dway`, description: x.excerpt, ogType: 'article', postTitle: x.title, date: x.date, dateText: fmtDate(x.date), mins: x.mins,
+    ogImage: x.cover ? `${BASE}/img/${x.cover}-1280.webp` : BASE + '/og-image.jpg',
+    coverHtml: x.cover ? `<figure class="cover">${photo({ src: x.cover, alt: x.coverAlt }, { sizes: '(max-width:1280px) 100vw, 1200px', eager: true, w: 1280 })}</figure>` : '',
     body: x.body, productCard: p ? cardHtml(p, db.settings) : '',
     otherHtml: posts.filter((q) => q !== x).map((q) => `<li><a href="/blog/${escH(q.slug)}">${escH(q.title)}</a></li>`).join('') });
 });
+app.get('/credits', (req, res) => render(req, res, 'credits', { title: 'Photo credits | 3Dway', description: 'Authors and licences of the photographs used on the 3Dway store.',
+  creditsHtml: read('credits.json', []).map((c) => `<figure><div class="cimg"><img src="/img/${escH(c.key)}-640.webp" alt="" loading="lazy"></div><figcaption><b>${escH(c.title)}</b>
+    by ${escH(c.artist || 'unknown author')}, ${c.licenseUrl ? `<a href="${escH(c.licenseUrl)}" rel="license noopener">${escH(c.license)}</a>` : escH(c.license)}.
+    <a href="${escH(c.page)}" rel="noopener">Source on Wikimedia Commons</a>. Resized and converted to WebP.</figcaption></figure>`).join('') }));
 app.get('/robots.txt', (req, res) => res.type('text').send(`User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: ${BASE}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
   const db = read('products.json', { products: [], categories: [] }), posts = read('posts.json', []);
   const urls = ['/', '/shop', ...db.categories.map((c) => '/shop?cat=' + encodeURIComponent(c)), ...db.products.map(productUrl),
-    '/about', '/blog', ...posts.map((q) => '/blog/' + q.slug), '/faq', '/contact', '/legal', '/privacy'];
+    '/about', '/blog', ...posts.map((q) => '/blog/' + q.slug), '/faq', '/contact', '/legal', '/privacy', '/credits'];
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${escH(BASE + u)}</loc></url>`).join('')}</urlset>`);
 });
 

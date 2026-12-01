@@ -6,22 +6,27 @@
 <body class="page">
 {{>header}}
 <main id="main">
-  <div class="phead"><div class="wrap">
+  <div class="phead photo"><img src="/img/workshop-wall-1280.webp" srcset="/img/workshop-wall-640.webp 640w, /img/workshop-wall-1280.webp 1280w" sizes="100vw" alt="" fetchpriority="high" style="object-position:60% 50%"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About us</span></nav>
     <h1>We print it first, so you don't have to guess</h1>
     <p>3Dway is a small team of makers selling only the files and parts we use ourselves.</p>
   </div></div>
   <section><div class="wrap two story-about">
-    <div class="aboutart" style="--c:#00A5B8"><span class="art" data-art="t3" data-view="bed"></span></div>
+    <div class="mosaic">
+      <div><img src="/img/printers-desk-1280.webp" srcset="/img/printers-desk-640.webp 640w, /img/printers-desk-1280.webp 1280w" sizes="(max-width:960px) 60vw, 380px" alt="Two 3D printers on a workshop desk" loading="lazy"></div>
+      <div><img src="/img/spool-green-640.webp" alt="A spool of green filament" loading="lazy" style="object-position:50% 60%"></div>
+      <div><img src="/img/printing-vase-640.webp" alt="A print starting on the build plate" loading="lazy"></div>
+    </div>
     <div class="prose">
       <h2>How it started</h2>
       <p>It started with a dragon. We downloaded a highly rated model, printed it overnight, and woke up to a nest of spaghetti. The second file had broken walls. The third needed supports in places no slicer could reach.</p>
       <p>So we began fixing files for ourselves: repairing meshes, tuning clearances, writing down the layer height and temperatures that actually worked. Friends asked for copies. Then friends of friends. In 2024 we opened 3Dway in a small workshop in Rabat to share those tested files, along with the printer parts we kept replacing on our own machines.</p>
       <h2>What we believe</h2>
       <p>A file should print the first time. A product page should tell you exactly what you're getting. And when a print goes wrong, you should be able to ask someone who has printed it.</p>
+      <div class="stats"><div><b>100%</b><span>of templates test-printed</span></div><div><b>0.2 mm</b><span>default tested layer height</span></div><div><b>1–3 days</b><span>to ship printer parts</span></div></div>
     </div>
   </div></section>
-  <section class="values tight"><div class="wrap">
+  <section class="values tint"><div class="wrap">
     <div class="head"><div><h2>Our commitments</h2></div></div>
     <div class="vgrid">
       <div><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><h3>Tested before it's sold</h3><p>Every template is printed on our own machines before it goes on sale. If it doesn't print cleanly, it doesn't go in the catalog.</p></div>
@@ -30,10 +35,10 @@
       <div><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><h3>Files that are yours</h3><p>Download links work for 7 days, and we'll resend them any time you lose your files.</p></div>
     </div>
   </div></section>
-  <section class="cta-band"><div class="wrap">
+  <section class="cta-band"><img src="/img/hero-workbench-1280.webp" alt="" loading="lazy"><div class="wrap">
     <h2>See what we've printed</h2>
     <p>Browse the tested templates and printer parts in the catalog.</p>
-    <div class="ctas"><a class="btn hot" href="/shop">Shop the catalog</a><a class="btn ghost light" href="/contact">Contact us</a></div>
+    <div class="ctas"><a class="btn white" href="/shop">Shop the catalog</a><a class="btn ghost light" href="/contact">Contact us</a></div>
   </div></section>
 </main>
 {{>footer}}

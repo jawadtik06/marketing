@@ -2,33 +2,32 @@
 <html lang="en">
 <head>
 {{>head}}
+<link rel="preload" as="image" href="/img/hero-workbench-1280.webp" imagesrcset="/img/hero-workbench-640.webp 640w, /img/hero-workbench-1280.webp 1280w, /img/hero-workbench-1920.webp 1920w" imagesizes="(max-width:960px) 100vw, 680px">
 </head>
 <body class="home">
 <div id="stage" aria-hidden="true"></div>
 {{>header}}
 
 <main id="main">
-  <section class="hero" id="hero" aria-labelledby="heroT">
-    <div class="wrap">
-      <h1 id="heroT" aria-label="Print it. Fix it. Make it yours.">
-        <span class="ln" style="--d:.15s" aria-hidden="true"><span>Print it.</span></span>
-        <span class="ln" style="--d:.55s" aria-hidden="true"><span>Fix it.</span></span>
-        <span class="ln" style="--d:.95s" aria-hidden="true"><span>Make it yours.</span></span>
-      </h1>
-      <p class="lede">Tested 3D templates ready for your slicer, and printer parts that keep your machine running. Digital files arrive by email right after payment.</p>
-      <div class="ctas"><a class="btn" href="/shop">Shop the catalog</a><a class="btn ghost" href="#how">See how it works</a></div>
-    </div>
-    <div class="scrub" id="scrub" hidden>
-      <div class="read" aria-hidden="true">
-        <div><b id="layerN">0</b>of <span id="layerT">240</span> layers</div>
-        <div class="hint">Drag to scrub the layers</div>
-        <div><b id="layerH">0.0</b>mm high</div>
-      </div>
-      <div class="track" id="track" role="slider" tabindex="0" aria-label="Print layer preview" aria-valuemin="0" aria-valuemax="240" aria-valuenow="0">
-        <div class="ticks"></div><div class="rail"><div class="fill" id="fill"></div></div><div class="thumb" id="sthumb"></div>
+  <section class="hero" aria-labelledby="heroT" style="padding:0"><div class="wrap hgrid">
+    <div>
+      <span class="eyebrow rise" style="--d:.05s">3D printing templates &amp; printer parts</span>
+      <h1 id="heroT" class="rise" style="--d:.12s">Print it right <em>the first time.</em></h1>
+      <p class="lede rise" style="--d:.22s">Ready-to-print templates we've tested on our own machines, and the nozzles, extruders and build plates that keep your printer running.</p>
+      <div class="ctas rise" style="--d:.3s"><a class="btn" href="/shop">Shop the catalog</a><a class="btn ghost" href="#how">See how it works</a></div>
+      <div class="proof rise" style="--d:.4s">
+        <div><span class="stars" aria-hidden="true">{{starsAll}}</span><span><b>{{avgAll}}/5</b> from {{reviewTotal}} reviews</span></div>
+        <div><b>{{productTotal}}</b> products, all tested in-house</div>
+        <div><b>Instant</b> file delivery</div>
       </div>
     </div>
-  </section>
+    <figure class="heroimg rise" style="--d:.18s">
+      <div class="ph"><img src="/img/hero-workbench-1280.webp" srcset="/img/hero-workbench-640.webp 640w, /img/hero-workbench-1280.webp 1280w, /img/hero-workbench-1920.webp 1920w" sizes="(max-width:960px) 100vw, 680px" alt="A 3D printer on a workshop bench next to a laptop running slicer software" style="object-position:62% 50%" fetchpriority="high"></div>
+      <a class="float f1" href="{{hpUrl}}"><span class="fimg" style="--c:#E8743B"><span class="art" data-art="{{hpId}}"></span></span><span><b>{{hpName}}</b><span>Best seller · {{hpPrice}}</span></span></a>
+      <div class="float f2"><span class="dot" aria-hidden="true"></span><b>Printed &amp; tested in our workshop</b></div>
+      <figcaption>{{heroCredit}}</figcaption>
+    </figure>
+  </div></section>
 
   <div class="trust"><div class="wrap tin">
     <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment<small>Card, PayPal or cash on delivery</small></div>
@@ -37,7 +36,24 @@
     <div><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Tested designs<small>Every file printed before it's sold</small></div>
   </div></div>
 
-  <div class="story" id="how">
+  <div class="story">
+    <div class="step story-intro" id="how"><div class="wrap"><div class="copy">
+      <span class="eyebrow">How it works</span>
+      <h2 style="margin-top:12px">From file to finished print</h2>
+      <p>Watch a spiral vase print layer by layer, or drag the layer slider to scrub through the print yourself. Then keep scrolling to follow a template from mesh to finished part.</p>
+    </div></div>
+      <div class="scrub" id="scrub" hidden>
+        <div class="read" aria-hidden="true">
+          <div><b id="layerN">0</b>of <span id="layerT">240</span> layers</div>
+          <div class="hint">Drag to scrub the layers</div>
+          <div><b id="layerH">0.0</b>mm high</div>
+        </div>
+        <div class="track" id="track" role="slider" tabindex="0" aria-label="Print layer preview" aria-valuemin="0" aria-valuemax="240" aria-valuenow="0">
+          <div class="ticks"></div><div class="rail"><div class="fill" id="fill"></div></div><div class="thumb" id="sthumb"></div>
+        </div>
+      </div>
+    </div>
+    <div id="howSteps">
     <div class="step"><div class="wrap"><div class="copy">
       <div class="num">Step 1 of 3</div>
       <h2>Pick a file we've already printed</h2>
@@ -56,54 +72,67 @@
       <p>Hit print and come back to a finished part. If your printer needs a fix along the way, the nozzles, extruders and build plates in our shop ship to your door.</p>
       <ul class="facts"><li>Tested on Ender, Prusa and Bambu</li><li>Parts ship in 1 to 3 days</li></ul>
     </div></div></div>
+    </div>
   </div>
 
   <div class="sheet">
     <section aria-labelledby="catT"><div class="wrap">
-      <div class="head"><div><h2 id="catT">Shop by category</h2><p>Download a file tonight, or get the part your printer needs this week.</p></div></div>
-      <div class="cats" id="catTiles"></div>
+      <div class="head"><div><span class="eyebrow">Shop by category</span><h2 id="catT">Everything your printer needs</h2><p>Download a file tonight, or get the part your printer needs this week.</p></div></div>
+      <div class="cats">
+        <a class="cat" href="/shop?cat=3D%20Templates" style="--c:#00A5B8">
+          <div><span class="n">{{tplCount}} templates</span><h3>3D Templates</h3><p>STL and 3MF files, printed and tested by us, with slicer settings included.</p><span class="go">Browse templates <span aria-hidden="true">→</span></span></div>
+          <span class="art" data-art="t3"></span></a>
+        <a class="cat" href="/shop?cat=Printer%20Parts" style="--c:#C9962B">
+          <div><span class="n">{{partCount}} parts</span><h3>Printer Parts</h3><p>Nozzles, extruders, build plates and drivers that ship to your door.</p><span class="go">Browse printer parts <span aria-hidden="true">→</span></span></div>
+          <span class="art" data-art="p1"></span></a>
+      </div>
     </div></section>
 
     <section aria-labelledby="featT" class="tight"><div class="wrap">
-      <div class="head"><div><h2 id="featT">Featured products</h2><p>Best sellers and new arrivals from the catalog.</p></div><a class="link" href="/shop">View all products</a></div>
-      <div class="grid" id="grid"></div>
+      <div class="head"><div><span class="eyebrow">Featured</span><h2 id="featT">Best sellers and new arrivals</h2></div><a class="link" href="/shop">View all products</a></div>
+      <div class="grid">{{{featuredHtml}}}</div>
     </div></section>
 
-    <section class="about-teaser" aria-labelledby="whoT"><div class="wrap two">
+    <section class="tint about-teaser" aria-labelledby="whoT"><div class="wrap two">
+      <div class="split-img"><img src="/img/workshop-wall-1280.webp" srcset="/img/workshop-wall-640.webp 640w, /img/workshop-wall-1280.webp 1280w" sizes="(max-width:960px) 100vw, 600px" alt="Three 3D printers on a workbench in front of a wall of tools" loading="lazy">
+        <div class="badge"><b>100%</b>of templates test-printed</div></div>
       <div>
-        <h2 id="whoT">Who we are</h2>
-        <p>3Dway started in a small workshop in Rabat, run by makers who were tired of downloading files that failed halfway through a print. So we started testing every design ourselves, writing down the settings that worked, and selling only what printed cleanly.</p>
-        <a class="link" href="/about">Read our story</a>
-      </div>
-      <div>
-        <h2>Why makers choose us</h2>
+        <span class="eyebrow">Who we are</span>
+        <h2 id="whoT">Makers who got tired of failed prints</h2>
+        <p>3Dway started in a small workshop in Rabat. We test every design ourselves, write down the settings that worked, and sell only what printed cleanly.</p>
         <ul class="why">
-          <li><b>Printed before it's sold.</b> Every template is printed on our own machines before it goes on sale.</li>
+          <li><b>Printed before it's sold.</b> Every template runs on our own machines before it goes on sale.</li>
           <li><b>Settings included.</b> Layer height, supports and slicer profiles come with the files.</li>
-          <li><b>Real help.</b> Stuck on a print? Write to us and a maker who has printed the file answers.</li>
+          <li><b>Real help.</b> Stuck on a print? A maker who has printed the file answers.</li>
         </ul>
+        <a class="btn ghost" href="/about">Read our story</a>
       </div>
+    </div></section>
+
+    <section aria-labelledby="revT"><div class="wrap">
+      <div class="head"><div><span class="eyebrow">Reviews</span><h2 id="revT">What makers say</h2><p>Recent reviews from people printing our files and fitting our parts.</p></div></div>
+      <div class="revs" tabindex="0" aria-label="Customer reviews">{{{reviewsHtml}}}</div>
     </div></section>
 
     <section class="tight"><div class="wrap"><div class="promo-band">
-      <div><h2>Take {{promoPercent}}% off your first order</h2><p>Enter the code in your cart before checkout.</p></div>
+      <img src="/img/spool-red-1280.webp" alt="" loading="lazy">
+      <div><span class="eyebrow" style="color:#FFB49A">First order</span><h2 style="margin-top:10px">Take {{promoPercent}}% off your first order</h2><p>Enter the code in your cart before checkout.</p></div>
       <div class="code"><b id="codeT">{{promoCode}}</b><button id="copyCode" type="button">Copy code</button></div>
     </div></div></section>
 
-    <section id="reviews" class="tight" aria-labelledby="revT"><div class="wrap">
-      <div class="head"><div><h2 id="revT">What makers say</h2><p>Recent reviews from people printing our files and fitting our parts.</p></div></div>
-      <div class="revs" id="revs" tabindex="0" aria-label="Customer reviews"></div>
+    <section aria-labelledby="gT"><div class="wrap">
+      <div class="head"><div><span class="eyebrow">From the blog</span><h2 id="gT">Guides from the workshop</h2></div><a class="link" href="/blog">All guides</a></div>
+      <div class="guides">{{{guidesHtml}}}</div>
     </div></section>
 
-    <section class="cta-band"><div class="wrap">
+    <section class="cta-band"><img src="/img/printers-desk-1280.webp" alt="" loading="lazy"><div class="wrap">
       <h2>Ready for your next print?</h2>
       <p>Pick a tested file and print it tonight, or start with our free first-layer guide.</p>
-      <div class="ctas"><a class="btn hot" href="/shop">Shop now</a><a class="btn ghost light" href="/blog/perfect-first-layer">Read the first-layer guide</a></div>
+      <div class="ctas"><a class="btn white" href="/shop">Shop now</a><a class="btn ghost light" href="/blog/perfect-first-layer">Read the first-layer guide</a></div>
     </div></section>
   </div>
 </main>
 
 {{>footer}}
-<script src="/assets/home.js"></script>
 </body>
 </html>

@@ -48,10 +48,10 @@ function paint(root = document){
 function card(p){
   const a = avg(p), dig = p.type === 'digital';
   return `<article class="card">
-    <a class="thumb" href="${url(p)}" style="--c:${esc(p.color)}" aria-label="${esc(p.name)}"><span class="art" data-art="${esc(p.id)}"></span>
-      ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ''}</a>
+    <a class="thumb" href="${url(p)}" style="--c:${esc(p.color)}" tabindex="-1" aria-hidden="true"><span class="art" data-art="${esc(p.id)}"></span>
+      ${p.badge ? `<span class="tag" data-b="${esc(p.badge)}">${esc(p.badge)}</span>` : ''}</a>
     <div class="info">
-      <span class="kind${dig ? '' : ' ship'}">${dig ? 'Digital file' : 'Ships to you'}</span>
+      <span class="kind${dig ? '' : ' ship'}">${dig ? 'Digital file · STL / 3MF' : 'Printer part · ships to you'}</span>
       <h3><a href="${url(p)}">${esc(p.name)}</a></h3>
       <div class="stars" aria-label="${a.toFixed(1)} out of 5">${stars(a)}<i>${p.reviews.length ? `(${p.reviews.length})` : 'No reviews yet'}</i></div>
       <div class="row"><div class="price">${money(p.price)}${p.oldPrice ? `<s>${money(p.oldPrice)}</s>` : ''}</div>

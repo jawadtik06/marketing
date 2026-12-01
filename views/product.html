@@ -49,7 +49,7 @@
   <nav class="subnav" aria-label="Product sections"><div class="wrap"><a href="#details">Description</a><a href="#specs">Specifications</a><a href="#reviews">Reviews ({{reviewCount}})</a><a href="#related">You may also like</a></div></nav>
 
   <div class="wrap pdetails">
-    <section id="details" aria-labelledby="dT"><h2 id="dT">Description</h2><p>{{long}}</p></section>
+    <section id="details" aria-labelledby="dT"><h2 id="dT">Description</h2><p>{{long}}</p><figure class="incontext" style="--c:{{color}}"><span class="art" data-art="{{id}}" data-view="bed"></span></figure></section>
     <section id="specs" aria-labelledby="sT"><h2 id="sT">Specifications</h2><table class="spec"><tbody>{{{specs}}}</tbody></table></section>
   </div>
 
@@ -78,7 +78,7 @@
     <div class="grid">{{{relatedHtml}}}</div>
   </section>
 
-  <div class="stickybuy" id="stickybuy" aria-hidden="true"><div class="wrap"><span class="sn">{{name}}</span><span class="price">{{price}}</span><button class="btn sm" data-add-qty="{{id}}" tabindex="-1">Add to cart</button></div></div>
+  <div class="stickybuy" id="stickybuy" aria-hidden="true"><div class="wrap"><span class="art sthumb" data-art="{{id}}"></span><span class="sn">{{name}}</span><span class="price">{{price}}</span><button class="btn sm" data-add-qty="{{id}}" tabindex="-1">Add to cart</button></div></div>
 </main>
 {{>footer}}
 <script src="/assets/product.js"></script>

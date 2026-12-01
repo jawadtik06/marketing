@@ -367,7 +367,7 @@ if (renderer) {
   function endIntro(finish) { if (intro) { finish ? intro.progress(1) : intro.kill(); intro = null } }
   if (REDUCE || !window.gsap) Object.assign(base, { print: 1, hot: 0, wire: 0, scan: 1, park: 1, spin: 0 });
   else {
-    intro = gsap.timeline({ delay: .25, onComplete: () => { intro = null } })
+    intro = gsap.timeline({ paused: true, delay: .25, onComplete: () => { intro = null } })
       .to(base, { wire: 1, duration: .5 }, 0)
       .to(base, { scan: 1, duration: 1.5, ease: 'power2.inOut' }, 0)
       .to(base, { park: 0, duration: .9, ease: 'power3.inOut' }, .9)
@@ -413,7 +413,9 @@ if (renderer) {
   addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth - .5; ptr.y = e.clientY / innerHeight - .5 }, { passive: true });
 
   /* ---------- Layout ---------- */
-  const how = $('#how'), sheet = $('.sheet');
+  const how = $('#howSteps'), sheet = $('.sheet');
+  // the print plays when the "From file to finished print" section scrolls into view
+  if (intro) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { if (intro) intro.play(); o.disconnect() } }, { threshold: .35 }).observe($('#how'));
   let tableX = 1.5, dist = 8.6, targetY = 1.15;
   function layout() {
     const w = innerWidth, h = innerHeight;
