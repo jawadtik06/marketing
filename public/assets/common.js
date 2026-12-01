@@ -14,7 +14,7 @@ const stars = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
 const find = id => DB.products.find(x => x.id === id);
 const url = p => `/product/${p.id}/${slug(p.name)}`;
 const ICON = {
-  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  cart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>',
   tick:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'
 };
 
@@ -28,9 +28,13 @@ function svgArt(p){
     plate:`<path d="M30 95l70-30 70 30-70 30z" fill="#fff"/><path d="M30 95v14l70 30 70-30V95l-70 30z" fill="#fff" fill-opacity=".7"/><path d="M60 95l40-17 40 17-40 17z" stroke="${c}" stroke-width="3" fill="none"/>`};
   return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(p.name)}"><rect width="200" height="200" fill="${c}" fill-opacity=".85"/><g>${s[p.shape] || s.cube}</g></svg>`;
 }
+// views: 'card' (photo when the product has one, else the 3D render), 'model' (always the 3D render), front, top, bed
 function art(p, view = 'card'){
   if (!p) return '';
+  const ph = p.photos && p.photos[0];
+  if (ph && view === 'card') return `<img src="/img/${esc(ph.src)}-640.webp" srcset="/img/${esc(ph.src)}-640.webp 640w, /img/${esc(ph.src)}-1280.webp 1280w" sizes="(max-width:720px) 50vw, 320px" alt="${esc(ph.alt || p.name)}" style="object-position:${esc(ph.pos || '50% 50%')}" loading="lazy">`;
   if (p.image && view === 'card') return `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`;
+  if (view === 'model') view = 'card';
   const u = window.STORE3D && window.STORE3D.thumb(p, view);
   if (u) return `<img src="${u}" alt="${esc(p.name)}${view === 'card' ? '' : ', ' + view + ' view'}">`;
   return svgArt(p);
@@ -48,14 +52,14 @@ function paint(root = document){
 function card(p){
   const a = avg(p), dig = p.type === 'digital';
   return `<article class="card">
-    <a class="thumb" href="${url(p)}" style="--c:${esc(p.color)}" tabindex="-1" aria-hidden="true"><span class="art" data-art="${esc(p.id)}"></span>
+    <a class="thumb${p.photos && p.photos.length ? ' has-ph' : ''}" href="${url(p)}" style="--c:${esc(p.color)}" tabindex="-1" aria-hidden="true">${p.photos && p.photos.length ? `<span class="art model" data-art="${esc(p.id)}" data-view="model"></span>` : ''}<span class="art" data-art="${esc(p.id)}"></span>
       ${p.badge ? `<span class="tag" data-b="${esc(p.badge)}">${esc(p.badge)}</span>` : ''}</a>
     <div class="info">
-      <span class="kind${dig ? '' : ' ship'}">${dig ? 'Digital file · STL / 3MF' : 'Printer part · ships to you'}</span>
+      <span class="kind${dig ? '' : ' ship'}">${dig ? 'Digital file · STL / 3MF' : esc(p.category === 'Filament' ? 'Filament' : 'Printer part') + ' · ships to you'}</span>
       <h3><a href="${url(p)}">${esc(p.name)}</a></h3>
       <div class="stars" aria-label="${a.toFixed(1)} out of 5">${stars(a)}<i>${p.reviews.length ? `(${p.reviews.length})` : 'No reviews yet'}</i></div>
-      <div class="row"><div class="price">${money(p.price)}${p.oldPrice ? `<s>${money(p.oldPrice)}</s>` : ''}</div>
-      <button class="add" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to cart">${ICON.plus}</button></div>
+      <div class="row"><div class="price">${money(p.price)}${p.oldPrice ? `<s>${money(p.oldPrice)}</s>` : ''}</div></div>
+      <button class="add" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to cart">${ICON.cart}<span>Add to cart</span></button>
     </div></article>`;
 }
 
@@ -119,6 +123,7 @@ function openCart(step = 'cart'){
       ${t.phys ? '<textarea name="address" rows="2" placeholder="Delivery address" autocomplete="street-address" aria-label="Delivery address" required></textarea>' : ''}
       <div class="pay" role="radiogroup" aria-label="Payment method"><label><input type="radio" name="payment" value="card" checked>Card</label><label><input type="radio" name="payment" value="paypal">PayPal</label>${t.phys ? '<label><input type="radio" name="payment" value="cod">Cash on delivery</label>' : ''}</div>
       <p class="note">Card and PayPal details are entered on the payment provider's secure page, never on this server.</p>
+      <p class="note">By placing your order you accept our <a href="/terms" target="_blank">terms of sale</a>.${cart.some(i => find(i.id)?.type === 'digital') ? ' Digital files are delivered right away, so the right of withdrawal does not apply to them once the link is sent.' : ''}</p>
       <div class="err" id="ce" role="alert"></div><button class="btn">Place order · ${money(t.total)}</button>
       <button type="button" class="btn ghost" id="backCart">Back to cart</button></form>`;
   }

@@ -6,9 +6,10 @@ let cat = params.get('cat') || 'All';
 $('#q').value = params.get('q') || '';
 $('#sort').value = params.get('sort') || '';
 const DESC = {
-  'All': 'Browse every 3D printing template and printer part in the 3Dway catalog.',
+  'All': 'Browse every 3D printing template, printer part and filament in the 3Dway catalog.',
   '3D Templates': 'Tested, ready-to-print STL and 3MF templates with slicer settings included.',
-  'Printer Parts': 'Nozzles, extruders, build plates and drivers that keep your 3D printer running.'
+  'Printer Parts': 'Nozzles, extruders, build plates, motors and drivers that keep your 3D printer running.',
+  'Filament': 'PLA and PETG filament on 1 kg spools, the same filament we test every template with.'
 };
 function sync(){
   const u = new URLSearchParams();

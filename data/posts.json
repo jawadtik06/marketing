@@ -1,5 +1,16 @@
 [
   {
+    "slug": "how-to-store-filament",
+    "title": "How to store filament so it prints like new",
+    "date": "2026-11-26",
+    "mins": 4,
+    "product": "f1",
+    "excerpt": "Damp filament strings, pops and prints weak parts. How to keep spools dry, and how to rescue one that is not.",
+    "cover": "spool-white",
+    "coverAlt": "A large spool of white filament on a spool holder",
+    "body": "<p>Most filaments slowly absorb water from the air. A spool that printed perfectly last month can start stringing, popping and leaving rough, weak walls once it has soaked up enough moisture. The good news: it is easy to prevent and usually easy to fix.</p><h2>Signs your filament is wet</h2><ul><li>Crackling or popping sounds at the nozzle</li><li>Fine strings between parts that were not there before</li><li>Rough, bubbly surfaces and weak layer bonding</li><li>Steam or tiny bubbles in a strand extruded in mid-air</li></ul><h2>Store every open spool sealed</h2><p>Put spools you are not using in a zip bag or an airtight box with a few packs of silica gel. Reuse the desiccant pack that came in the vacuum bag, and swap it for a fresh one when its indicator changes colour. A cheap hygrometer in the box tells you when the air inside is getting damp: aim for under 20% relative humidity.</p><h2>Dry a spool that has absorbed water</h2><p>A filament dryer or a food dehydrator works best. As a starting point, dry PLA at 45 to 50 °C and PETG at 65 °C for 4 to 6 hours. Avoid the kitchen oven: most cannot hold a low temperature accurately, and a few degrees too hot will soften PLA and fuse the turns together.</p><h2>Quick rule</h2><p>PLA forgives a few weeks in open air; PETG and TPU do not. Seal everything you are not printing with, and dry a spool before blaming your slicer settings.</p>"
+  },
+  {
     "slug": "perfect-first-layer",
     "title": "How to get a perfect first layer",
     "date": "2026-11-20",
@@ -11,6 +22,17 @@
     "coverAlt": "A printer laying down the first layers of a red print on a blue build plate"
   },
   {
+    "slug": "calibrate-e-steps",
+    "title": "Calibrating e-steps after an extruder upgrade",
+    "date": "2026-11-12",
+    "mins": 6,
+    "product": "p2",
+    "excerpt": "A new extruder pushes a different amount of filament per step. Ten minutes and a ruler fix under- and over-extrusion.",
+    "cover": "part-extruder-geared",
+    "coverAlt": "A geared extruder mounted on a 3D printer",
+    "body": "<p>E-steps tell your printer how many motor steps it takes to push 1 mm of filament. When you fit a new extruder, especially a geared one like our direct drive kit, that number changes. If you skip this step, every print will be under- or over-extruded.</p><h2>1. Heat the nozzle</h2><p>Heat the hot end to your usual printing temperature for the filament that is loaded. Extruding cold filament can damage the extruder.</p><h2>2. Mark 120 mm of filament</h2><p>Measure 120 mm up from where the filament enters the extruder and make a small mark with a fine pen.</p><h2>3. Extrude 100 mm</h2><p>Send <code>M83</code> then <code>G1 E100 F100</code> from your printer's terminal and wait until the motor stops.</p><h2>4. Measure and calculate</h2><p>Measure the distance from the extruder to your mark. If 20 mm is left, the extruder pushed exactly 100 mm. Otherwise use: new e-steps = current e-steps × 100 ÷ (120 − remaining distance). Read the current value with <code>M503</code>.</p><h2>5. Save the new value</h2><p>Set it with <code>M92 E</code> followed by the new value, then store it with <code>M500</code>. On Klipper, change <code>rotation_distance</code> in your config instead. Repeat the test once to confirm.</p>"
+  },
+  {
     "slug": "pla-petg-tpu",
     "title": "PLA, PETG or TPU: which filament for which part",
     "date": "2026-11-02",
@@ -20,6 +42,17 @@
     "body": "<p>Three filaments cover almost everything printed at home. Here is when to use each one.</p><h2>PLA: the default</h2><p>Easy to print, stiff and precise. Use it for models, organizers, vases and prototypes. Avoid it for anything that sits in a hot car or holds a load for a long time.</p><h2>PETG: tougher and heat resistant</h2><p>Slightly flexible, much tougher and fine up to about 75 °C. Use it for brackets, clips and outdoor parts. It strings more, so dry it and tune retraction.</p><h2>TPU: flexible</h2><p>Rubber-like and almost unbreakable. Use it for phone cases, gaskets and feet. It prints best on a direct drive extruder, slowly, with little or no retraction.</p><h2>Quick rule</h2><p>Start with PLA. Switch to PETG when the part needs to survive heat or impact, and to TPU when it needs to bend.</p>",
     "cover": "spool-green",
     "coverAlt": "A spool of green filament on a printed spool holder"
+  },
+  {
+    "slug": "choose-nozzle-size",
+    "title": "Which nozzle size should you use?",
+    "date": "2026-10-28",
+    "mins": 5,
+    "product": "p1",
+    "excerpt": "0.2 mm for detail, 0.6 mm for speed: what each nozzle size is good for, and how to change your slicer settings.",
+    "cover": "part-hotend-2",
+    "coverAlt": "Close-up of a nozzle fitted to a heater block",
+    "body": "<p>Most printers ship with a 0.4 mm nozzle, and it is a good all-rounder. But swapping nozzles is one of the cheapest ways to change what your printer is good at.</p><h2>0.2 and 0.3 mm: fine detail</h2><p>Small nozzles print sharp text, miniatures and tiny mechanical parts. The trade-off is time: expect prints to take two to three times longer, and keep your filament dry and clean because small nozzles clog more easily.</p><h2>0.4 mm: the default</h2><p>The balance of speed and detail most files are designed for. All our templates are tested with a 0.4 mm nozzle unless the product page says otherwise.</p><h2>0.6 and 0.8 mm: speed and strength</h2><p>Bigger nozzles lay down wider, thicker lines. Functional parts like brackets, bins and planters print much faster and come out stronger, with fewer, thicker walls. Fine details soften, so keep them for large parts.</p><h2>Change your slicer settings too</h2><p>Set the nozzle diameter in your printer profile, keep the line width at 100 to 120% of the nozzle size, and keep layer height below 75% of it. For a 0.6 mm nozzle, that means 0.6 to 0.7 mm lines and layers up to 0.45 mm.</p><h2>Swap safely</h2><p>Heat the hot end before you unscrew a nozzle, hold the heater block with a spanner so it does not twist, and tighten the new nozzle while hot.</p>"
   },
   {
     "slug": "when-to-replace-your-nozzle",

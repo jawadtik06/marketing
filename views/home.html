@@ -77,14 +77,17 @@
 
   <div class="sheet">
     <section aria-labelledby="catT"><div class="wrap">
-      <div class="head"><div><span class="eyebrow">Shop by category</span><h2 id="catT">Everything your printer needs</h2><p>Download a file tonight, or get the part your printer needs this week.</p></div></div>
+      <div class="head"><div><span class="eyebrow">Shop by category</span><h2 id="catT">Everything your printer needs</h2><p>Download a file tonight, or get the parts and filament your printer needs this week.</p></div></div>
       <div class="cats">
         <a class="cat" href="/shop?cat=3D%20Templates" style="--c:#00A5B8">
           <div><span class="n">{{tplCount}} templates</span><h3>3D Templates</h3><p>STL and 3MF files, printed and tested by us, with slicer settings included.</p><span class="go">Browse templates <span aria-hidden="true">→</span></span></div>
-          <span class="art" data-art="t3"></span></a>
-        <a class="cat" href="/shop?cat=Printer%20Parts" style="--c:#C9962B">
+          <span class="art" data-art="t3" data-view="model"></span></a>
+        <a class="cat" href="/shop?cat=Printer%20Parts" style="--c:#00A5B8">
           <div><span class="n">{{partCount}} parts</span><h3>Printer Parts</h3><p>Nozzles, extruders, build plates and drivers that ship to your door.</p><span class="go">Browse printer parts <span aria-hidden="true">→</span></span></div>
-          <span class="art" data-art="p1"></span></a>
+          <span class="art" data-art="p2" data-view="model"></span></a>
+        <a class="cat" href="/shop?cat=Filament" style="--c:#2FB36B">
+          <div><span class="n">{{filCount}} filaments</span><h3>Filament</h3><p>The PLA and PETG we test every file with, on 1 kg spools.</p><span class="go">Browse filament <span aria-hidden="true">→</span></span></div>
+          <span class="art" data-art="f1" data-view="model"></span></a>
       </div>
     </div></section>
 

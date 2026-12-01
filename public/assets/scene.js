@@ -243,6 +243,37 @@ function buildProduct(p) {
     add(lathe([[.22, 0], [.34, 0], [.34, .5], [.22, .5]], 40), steel);
     add(bake(extrudeUp(gearShape(12, .52, .4, .12), .28, .02), { x: 1.38, z: .1, ry: .13 }), m);
     add(bake(new THREE.CylinderGeometry(.12, .12, .8, 24), { x: 1.38, y: .4, z: .1 }), steel);
+  } else if (shape === 'motor') {
+    // NEMA 17 stepper: aluminium end caps, black laminated stack, boss, D-shaft and pulley
+    const alu = mk({ color: new THREE.Color('#c9d2dc'), metal: .9, rough: .3 }), black = mk({ color: new THREE.Color('#1c2229'), metal: .3, rough: .45 });
+    const gold = mk({ color: new THREE.Color('#d9a83a'), metal: 1, rough: .3 }), white = mk({ color: new THREE.Color('#f2f2ee'), metal: 0, rough: .6 });
+    add(bake(new RoundedBoxGeometry(1, .17, 1, 2, .07), { y: .085 }), alu);
+    for (let i = 0; i < 9; i++) add(bake(new RoundedBoxGeometry(.97, .055, .97, 2, .05), { y: .2 + i * .062 }), black);
+    add(bake(new RoundedBoxGeometry(1, .17, 1, 2, .07), { y: .85 }), alu);
+    add(bake(new THREE.CylinderGeometry(.22, .22, .05, 48), { y: .96 }), alu);
+    add(bake(new THREE.CylinderGeometry(.05, .05, .5, 24), { y: 1.2 }), alu);
+    add(bake(extrudeUp(gearShape(16, .17, .14, .05), .16, .01), { y: 1.18 }), gold);
+    for (const [x, z] of [[-.37, -.37], [.37, -.37], [-.37, .37], [.37, .37]]) add(bake(new THREE.CylinderGeometry(.045, .045, .03, 16), { x, y: .945, z }), black);
+    add(bake(new THREE.BoxGeometry(.34, .14, .12), { y: .5, z: .53 }), white);
+  } else if (shape === 'spool') {
+    // filament spool standing on its rim: two flanges, hub and wound filament
+    const fil = mk({ metal: 0, rough: .35, clear: .3 }), flange = mk({ color: new THREE.Color('#2a3138'), metal: 0, rough: .55 });
+    const hub = mk({ color: new THREE.Color('#3a434c'), metal: 0, rough: .6 });
+    const R = .95, W = .7, up = { rx: Math.PI / 2, y: R };
+    add(bake(new THREE.CylinderGeometry(R, R, .05, 72), { ...up, z: W / 2 }), flange);
+    add(bake(new THREE.CylinderGeometry(R, R, .05, 72), { ...up, z: -W / 2 }), flange);
+    const wind = []; for (let i = 0; i <= 18; i++) wind.push([.78 + (i % 2 ? .012 : 0), -W / 2 + .03 + i * (W - .06) / 18]);
+    add(bake(lathe([[.26, -W / 2 + .03], ...wind, [.26, W / 2 - .03]], 72), up), fil);
+    add(bake(lathe([[.26, -W / 2 - .03], [.3, -W / 2 - .03], [.3, W / 2 + .03], [.26, W / 2 + .03]], 48), up), hub);
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3;
+      for (const z of [W / 2 + .03, -W / 2 - .03]) add(bake(new THREE.CylinderGeometry(.11, .11, .02, 24), { rx: Math.PI / 2, x: Math.cos(a) * .55, y: R + Math.sin(a) * .55, z }), hub); }
+  } else if (shape === 'stand') {
+    // two-part headphone stand: base, post and a curved cradle
+    const m = mk(), m2 = mk({ color: col.clone().offsetHSL(0, -.05, .12) });
+    add(bake(new RoundedBoxGeometry(1.2, .14, .9, 3, .06), { y: .07 }), m2);
+    add(bake(new RoundedBoxGeometry(.2, 1.9, .2, 2, .05), { y: 1.07 }), m);
+    add(bake(new THREE.TorusGeometry(.42, .09, 18, 48, Math.PI), { y: 1.62 }), m);
+    for (const x of [-.42, .42]) add(bake(new THREE.SphereGeometry(.09, 20, 14), { x, y: 1.62 }), m);
   } else if (shape === 'plate') {
     const pei = printMaterial({ color: new THREE.Color('#ffffff'), lines: 0, rough: .55, metal: .4 }, shared);
     pei.map = peiTex(); mats.push(pei);

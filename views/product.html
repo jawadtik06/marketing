@@ -13,15 +13,12 @@
     <div class="pmain">
       <div class="gallery">
         <div class="stagebox" id="viewer" style="--c:{{color}}">
-          <span class="art" data-art="{{id}}" data-view="card"></span>
+          {{{galleryPhotos}}}
+          <span class="art" data-art="{{id}}" data-view="model"></span>
           {{{badgeHtml}}}
+          <span class="credit" id="gcredit">{{firstCredit}}</span>
         </div>
-        <div class="gthumbs" role="tablist" aria-label="Product views">
-          <button role="tab" aria-selected="true" data-gview="3d" style="--c:{{color}}"><span class="art" data-art="{{id}}" data-view="card"></span><em>3D view</em></button>
-          <button role="tab" aria-selected="false" data-gview="front" style="--c:{{color}}"><span class="art" data-art="{{id}}" data-view="front"></span><em>Front</em></button>
-          <button role="tab" aria-selected="false" data-gview="top" style="--c:{{color}}"><span class="art" data-art="{{id}}" data-view="top"></span><em>Top</em></button>
-          <button role="tab" aria-selected="false" data-gview="bed" style="--c:{{color}}"><span class="art" data-art="{{id}}" data-view="bed"></span><em>On a bed</em></button>
-        </div>
+        <div class="gthumbs" role="tablist" aria-label="Product photos and views">{{{thumbsHtml}}}</div>
       </div>
 
       <div class="buybox" id="buybox">
@@ -49,7 +46,7 @@
   <nav class="subnav" aria-label="Product sections"><div class="wrap"><a href="#details">Description</a><a href="#specs">Specifications</a><a href="#reviews">Reviews ({{reviewCount}})</a><a href="#related">You may also like</a></div></nav>
 
   <div class="wrap pdetails">
-    <section id="details" aria-labelledby="dT"><h2 id="dT">Description</h2><p>{{long}}</p><figure class="incontext" style="--c:{{color}}"><span class="art" data-art="{{id}}" data-view="bed"></span></figure></section>
+    <section id="details" aria-labelledby="dT"><h2 id="dT">Description</h2><p>{{long}}</p>{{{incontextHtml}}}</section>
     <section id="specs" aria-labelledby="sT"><h2 id="sT">Specifications</h2><table class="spec"><tbody>{{{specs}}}</tbody></table></section>
   </div>
 

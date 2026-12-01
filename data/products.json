@@ -17,7 +17,8 @@
   },
   "categories": [
     "3D Templates",
-    "Printer Parts"
+    "Printer Parts",
+    "Filament"
   ],
   "products": [
     {
@@ -37,13 +38,15 @@
           "name": "Karim B.",
           "rating": 5,
           "text": "Printed perfectly on my Ender 3 on the first try.",
-          "date": "2026-10-18"
+          "date": "2026-10-18",
+          "avatar": "karim"
         },
         {
           "name": "Sara L.",
           "rating": 5,
           "text": "Joints move smoothly. My kids love it.",
-          "date": "2026-09-30"
+          "date": "2026-09-30",
+          "avatar": "sara"
         }
       ],
       "file": "dragon.zip",
@@ -83,7 +86,8 @@
           "name": "Youssef A.",
           "rating": 4,
           "text": "Clean models, easy to scale. Wish there were more drawer sizes.",
-          "date": "2026-10-02"
+          "date": "2026-10-02",
+          "avatar": "youssef"
         }
       ],
       "file": "desk-organizer.zip",
@@ -123,7 +127,8 @@
           "name": "Nadia M.",
           "rating": 5,
           "text": "Beautiful results in silk PLA.",
-          "date": "2026-11-05"
+          "date": "2026-11-05",
+          "avatar": "nadia"
         }
       ],
       "file": "spiral-vases.zip",
@@ -194,13 +199,15 @@
           "name": "Omar R.",
           "rating": 5,
           "text": "Fits my Creality perfectly. Great value.",
-          "date": "2026-10-21"
+          "date": "2026-10-21",
+          "avatar": "omar"
         },
         {
           "name": "Hind T.",
           "rating": 4,
           "text": "Good quality, fast delivery.",
-          "date": "2026-10-08"
+          "date": "2026-10-08",
+          "avatar": "hind"
         }
       ],
       "long": "Ten MK8 brass nozzles from 0.2 to 0.8 mm, so you can switch between fine detail and fast draft prints. Each nozzle is machined with a polished bore for consistent flow, and the set comes with cleaning needles in a labelled storage case.",
@@ -218,7 +225,19 @@
         "Max temperature": "260 °C",
         "Compatible with": "Ender 3 / 5, CR-10, Anet, Tronxy (MK8)",
         "In the box": "10 nozzles, 5 cleaning needles, storage case"
-      }
+      },
+      "photos": [
+        {
+          "src": "part-hotend",
+          "alt": "Nozzle fitted to an aluminium heater block on a heat break",
+          "pos": "50% 60%"
+        },
+        {
+          "src": "part-hotend-2",
+          "alt": "Close-up of a heater block with the nozzle installed",
+          "pos": "50% 50%"
+        }
+      ]
     },
     {
       "id": "p2",
@@ -237,7 +256,8 @@
           "name": "Anas K.",
           "rating": 5,
           "text": "TPU prints finally work. Easy to install.",
-          "date": "2026-11-11"
+          "date": "2026-11-11",
+          "avatar": "anas"
         }
       ],
       "long": "An all-metal dual-gear direct drive extruder that grips filament from both sides. The short filament path makes flexible TPU print reliably, and the 3:1 gear ratio gives steady pressure for PLA and PETG.",
@@ -256,7 +276,24 @@
         "Weight": "210 g",
         "Compatible with": "Ender 3 / 3 Pro / V2, CR-10",
         "In the box": "Extruder, mounting plate, screws, guide"
-      }
+      },
+      "photos": [
+        {
+          "src": "extruder-voron",
+          "alt": "Direct drive toolhead mounted on a printer gantry",
+          "pos": "45% 50%"
+        },
+        {
+          "src": "part-extruder-geared",
+          "alt": "Geared extruder with a large drive gear",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "toolhead-voron",
+          "alt": "Toolhead with cooling fans above the build plate",
+          "pos": "50% 40%"
+        }
+      ]
     },
     {
       "id": "p3",
@@ -275,7 +312,8 @@
           "name": "Salma E.",
           "rating": 4,
           "text": "Great first-layer adhesion.",
-          "date": "2026-09-14"
+          "date": "2026-09-14",
+          "avatar": "salma"
         }
       ],
       "long": "A 235 × 235 mm spring-steel sheet with a smooth PEI surface and a magnetic base. Prints stick while the bed is hot and release on their own as it cools, and the sheet flexes to pop off stubborn parts.",
@@ -293,7 +331,24 @@
         "Max temperature": "110 °C",
         "Compatible with": "Ender 3 series, Ender 5, Neptune 2 / 3",
         "In the box": "Steel sheet, magnetic base"
-      }
+      },
+      "photos": [
+        {
+          "src": "plate-printer",
+          "alt": "Textured spring steel sheet on a printer bed",
+          "pos": "55% 60%"
+        },
+        {
+          "src": "part-plate-prusa",
+          "alt": "Printed parts on a textured PEI build sheet",
+          "pos": "50% 55%"
+        },
+        {
+          "src": "plate-pei",
+          "alt": "Cleaning a textured build sheet with isopropyl alcohol",
+          "pos": "45% 55%"
+        }
+      ]
     },
     {
       "id": "p4",
@@ -323,6 +378,311 @@
         "Voltage": "4.75 to 29 V",
         "Pinout": "StepStick",
         "In the box": "2 drivers, 2 heatsinks"
+      },
+      "photos": [
+        {
+          "src": "driver-a4988",
+          "alt": "Stepper driver module with heatsink",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "driver-shield",
+          "alt": "Stepper drivers on a controller board next to a NEMA 17 motor",
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "name": "Geometric Planter Set",
+      "category": "3D Templates",
+      "type": "digital",
+      "price": 6.9,
+      "oldPrice": null,
+      "badge": "",
+      "shape": "vase",
+      "color": "#2FA37E",
+      "image": "",
+      "desc": "Three faceted planters with matching drip saucers, designed to print without supports.",
+      "file": "geometric-planter-set.zip",
+      "reviews": [
+        {
+          "name": "Imane S.",
+          "rating": 5,
+          "text": "Printed all three in matte PLA. They look store-bought.",
+          "date": "2026-11-14",
+          "avatar": "imane"
+        }
+      ],
+      "long": "A set of three low-poly planters in small, medium and large, each with a saucer that keeps water off your shelf. The facets hide layer lines, the walls are thick enough to stay watertight, and every piece prints upright with no supports.",
+      "highlights": [
+        "Three sizes: 80, 110 and 140 mm",
+        "Matching drip saucers included",
+        "No supports, prints upright",
+        "Watertight walls at 3 perimeters"
+      ],
+      "specs": {
+        "File formats": "STL and 3MF",
+        "Sizes": "80, 110 and 140 mm wide",
+        "Layer height": "0.2 mm",
+        "Nozzle": "0.4 mm",
+        "Supports": "None",
+        "Print time": "2 h 40 min to 7 h 10 min per planter",
+        "Filament": "About 210 g of PLA for the full set",
+        "Minimum bed size": "150 × 150 mm"
+      }
+    },
+    {
+      "id": "t6",
+      "name": "Headphone Stand",
+      "category": "3D Templates",
+      "type": "digital",
+      "price": 5.9,
+      "oldPrice": null,
+      "badge": "New",
+      "shape": "stand",
+      "color": "#E8743B",
+      "image": "",
+      "desc": "A two-part headphone stand with a weighted base that snaps together without glue.",
+      "file": "headphone-stand.zip",
+      "reviews": [
+        {
+          "name": "Mehdi O.",
+          "rating": 5,
+          "text": "Sturdy, no supports needed, and it snapped together perfectly.",
+          "date": "2026-11-19",
+          "avatar": "mehdi"
+        }
+      ],
+      "long": "A clean desk stand for over-ear headphones. The post and base print separately and join with a tight dovetail, so there is no glue and no wobble. A pocket under the base takes a few coins or washers if you want extra weight.",
+      "highlights": [
+        "Two parts, snap-fit dovetail joint",
+        "Weight pocket in the base",
+        "Fits over-ear headphones up to 22 cm wide",
+        "Support-free on any 220 mm bed"
+      ],
+      "specs": {
+        "File formats": "STL and 3MF",
+        "Assembled size": "120 × 100 × 270 mm",
+        "Layer height": "0.2 mm",
+        "Nozzle": "0.4 mm",
+        "Supports": "None",
+        "Print time": "About 6 h 30 min",
+        "Filament": "About 140 g of PLA or PETG",
+        "Minimum bed size": "220 × 220 mm"
+      }
+    },
+    {
+      "id": "t7",
+      "name": "Stackable Storage Bins",
+      "category": "3D Templates",
+      "type": "digital",
+      "price": 8.9,
+      "oldPrice": 11.9,
+      "badge": "Sale",
+      "shape": "cube",
+      "color": "#7A8CA3",
+      "image": "",
+      "desc": "Interlocking bins in three sizes that stack and slide together on a desk or shelf.",
+      "file": "stackable-bins.zip",
+      "reviews": [
+        {
+          "name": "Zineb H.",
+          "rating": 4,
+          "text": "Great for sorting screws in the workshop. I printed them in PETG.",
+          "date": "2026-11-02",
+          "avatar": "zineb"
+        }
+      ],
+      "long": "Modular bins built on a 42 mm grid, so every size stacks on every other. Lips on the top edge lock the stack in place, and label slots on the front take a strip of paper or a printed tag.",
+      "highlights": [
+        "Built on a 42 mm grid, all sizes stack",
+        "Locking lip keeps stacks stable",
+        "Front label slot",
+        "Prints without supports"
+      ],
+      "specs": {
+        "File formats": "STL and 3MF",
+        "Sizes": "1×1, 2×1 and 2×2 grid units",
+        "Layer height": "0.2 mm",
+        "Nozzle": "0.4 mm",
+        "Supports": "None",
+        "Print time": "45 min to 3 h 20 min per bin",
+        "Filament": "18 to 85 g per bin",
+        "Minimum bed size": "100 × 100 mm"
+      }
+    },
+    {
+      "id": "p5",
+      "name": "NEMA 17 Stepper Motor (42-48)",
+      "category": "Printer Parts",
+      "type": "physical",
+      "price": 14.9,
+      "oldPrice": null,
+      "badge": "",
+      "shape": "motor",
+      "color": "#2F3E52",
+      "image": "",
+      "desc": "A 1.8° NEMA 17 stepper motor for extruders and X, Y and Z axes on most desktop printers.",
+      "photos": [
+        {
+          "src": "part-nema",
+          "alt": "NEMA 17 stepper motor with its cable on a white background",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "part-nema-2",
+          "alt": "Stepper motor with a lead screw shaft",
+          "pos": "50% 55%"
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Yassine B.",
+          "rating": 5,
+          "text": "Quiet and strong, and the cable is long enough for my Y axis.",
+          "date": "2026-11-08",
+          "avatar": "yassine"
+        },
+        {
+          "name": "Hamza D.",
+          "rating": 4,
+          "text": "Swapped my extruder motor in ten minutes.",
+          "date": "2026-10-27",
+          "avatar": "hamza"
+        }
+      ],
+      "long": "A standard 42 × 48 mm NEMA 17 bipolar stepper motor with a 5 mm D-cut shaft. It has the torque for a direct drive extruder or a heavy Y axis, and it runs cool and quiet on TMC drivers. A 1 m cable with an XH2.54 connector comes in the box.",
+      "highlights": [
+        "1.8° step angle, 200 steps per revolution",
+        "0.55 N·m holding torque at 2 A",
+        "5 mm D-cut shaft",
+        "1 m cable with XH2.54 connector included"
+      ],
+      "specs": {
+        "Frame size": "42 × 42 mm (NEMA 17)",
+        "Body length": "48 mm",
+        "Step angle": "1.8°",
+        "Rated current": "2.0 A per phase",
+        "Holding torque": "0.55 N·m",
+        "Shaft": "5 mm D-cut, 24 mm long",
+        "Wiring": "4-wire bipolar",
+        "Compatible with": "Ender 3 / 5, CR-10, Prusa i3 and most RAMPS or 32-bit boards",
+        "In the box": "Motor, 1 m cable, 4 M3 screws"
+      }
+    },
+    {
+      "id": "f1",
+      "name": "PLA Filament 1 kg (1.75 mm)",
+      "category": "Filament",
+      "type": "physical",
+      "price": 19.9,
+      "oldPrice": null,
+      "badge": "Best seller",
+      "shape": "spool",
+      "color": "#2FB36B",
+      "image": "",
+      "desc": "Easy-printing PLA on a 1 kg spool, wound tangle-free with a ±0.02 mm diameter tolerance.",
+      "photos": [
+        {
+          "src": "spool-green",
+          "alt": "Spool of green PLA filament on a spool holder",
+          "pos": "50% 55%"
+        },
+        {
+          "src": "spool-red",
+          "alt": "Spool of red PLA filament",
+          "pos": "50% 55%"
+        },
+        {
+          "src": "spool-white",
+          "alt": "Large spool of white PLA filament",
+          "pos": "50% 55%"
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Leila F.",
+          "rating": 5,
+          "text": "Consistent diameter and zero tangles over the whole spool.",
+          "date": "2026-11-21",
+          "avatar": "leila"
+        },
+        {
+          "name": "Reda M.",
+          "rating": 5,
+          "text": "Prints at 205 °C with no stringing. My new default PLA.",
+          "date": "2026-11-03",
+          "avatar": "reda"
+        }
+      ],
+      "long": "Our everyday PLA, the same filament we use to test every template in the catalog. It is vacuum sealed with a desiccant pack, wound in neat layers so it never tangles, and held to a ±0.02 mm diameter tolerance for steady extrusion.",
+      "highlights": [
+        "±0.02 mm diameter tolerance",
+        "Vacuum sealed with desiccant",
+        "Tangle-free machine winding",
+        "Prints at 195 to 215 °C"
+      ],
+      "specs": {
+        "Material": "PLA",
+        "Diameter": "1.75 mm ±0.02 mm",
+        "Net weight": "1 kg",
+        "Print temperature": "195 to 215 °C",
+        "Bed temperature": "50 to 60 °C",
+        "Spool": "200 mm diameter, 52 mm hub hole",
+        "Colours": "Green, red, white, black, grey",
+        "Storage": "Keep sealed and dry between prints"
+      }
+    },
+    {
+      "id": "f2",
+      "name": "PETG Filament 1 kg (1.75 mm)",
+      "category": "Filament",
+      "type": "physical",
+      "price": 22.9,
+      "oldPrice": null,
+      "badge": "",
+      "shape": "spool",
+      "color": "#2E6FD8",
+      "image": "",
+      "desc": "Tough, heat-resistant PETG for brackets, clips and outdoor parts.",
+      "photos": [
+        {
+          "src": "spool-blue",
+          "alt": "Spool of blue PETG filament on a spool holder",
+          "pos": "50% 55%"
+        },
+        {
+          "src": "spool-black",
+          "alt": "Large spool of black PETG filament",
+          "pos": "50% 55%"
+        }
+      ],
+      "reviews": [
+        {
+          "name": "Khadija N.",
+          "rating": 4,
+          "text": "Strings a little at default settings, perfect after drying it.",
+          "date": "2026-10-30",
+          "avatar": "khadija"
+        }
+      ],
+      "long": "PETG is the filament to reach for when a part has to survive heat, impact or the outdoors. It is tougher and more flexible than PLA, holds its shape up to about 75 °C, and bonds layers strongly for functional prints.",
+      "highlights": [
+        "Heat resistant up to about 75 °C",
+        "Tough and slightly flexible",
+        "±0.02 mm diameter tolerance",
+        "Prints at 230 to 250 °C"
+      ],
+      "specs": {
+        "Material": "PETG",
+        "Diameter": "1.75 mm ±0.02 mm",
+        "Net weight": "1 kg",
+        "Print temperature": "230 to 250 °C",
+        "Bed temperature": "70 to 85 °C",
+        "Spool": "200 mm diameter, 52 mm hub hole",
+        "Colours": "Blue, black, clear",
+        "Storage": "Dry at 65 °C for 4 h if it starts to string"
       }
     }
   ]
