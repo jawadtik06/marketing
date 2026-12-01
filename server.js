@@ -55,7 +55,128 @@ app.post('/api/stripe-webhook', express.raw({ type: 'application/json' }), (req,
 });
 
 app.use(express.json({ limit: '50kb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), { index: false }));
+
+// ---------- Pages (tiny template engine: {{>partial}}, {{var}} escaped, {{{var}}} raw) ----------
+const VIEWS = path.join(__dirname, 'views');
+const escH = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const productUrl = (p) => `/product/${p.id}/${slug(p.name)}`;
+const avgOf = (p) => (p.reviews.length ? p.reviews.reduce((a, r) => a + r.rating, 0) / p.reviews.length : 0);
+const starsOf = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+function render(req, res, name, vars = {}, status = 200) {
+  const db = read('products.json', { settings: {}, products: [], categories: [] });
+  const S = db.settings, C = S.contact || {};
+  const all = {
+    title: '3Dway | 3D printing templates and printer parts',
+    description: 'Tested, ready-to-print 3D templates and reliable 3D printer parts. Files arrive by email right after payment.',
+    canonical: BASE + req.path, base: BASE, ogType: 'website', year: new Date().getFullYear(),
+    email: C.email, phone: C.phone, phoneHref: String(C.phone || '').replace(/[^+\d]/g, ''), address: C.address, hours: C.hours,
+    company: C.company, host: C.host, vatNote: S.vatNote, currency: S.currency, freeShip: S.freeShippingOver, shipFee: S.shippingFee,
+    promoCode: S.promoCode, promoPercent: S.promoPercent, page: name, ...vars
+  };
+  let html = fs.readFileSync(path.join(VIEWS, name + '.html'), 'utf8');
+  for (let i = 0; i < 3; i++) html = html.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => fs.readFileSync(path.join(VIEWS, 'partials', n + '.html'), 'utf8'));
+  // single pass, so text inserted by a variable is never re-scanned
+  html = html.replace(/\{\{\{\s*(\w+)\s*\}\}\}|\{\{\s*(\w+)\s*\}\}/g, (_, raw, k) => (raw ? all[raw] ?? '' : escH(all[k])));
+  res.status(status).type('html').send(html);
+}
+
+function cardHtml(p, S) {
+  const a = avgOf(p);
+  return `<article class="card"><a class="thumb" href="${productUrl(p)}" style="--c:${escH(p.color)}" aria-label="${escH(p.name)}"><span class="art" data-art="${escH(p.id)}"></span>${p.badge ? `<span class="tag">${escH(p.badge)}</span>` : ''}</a>
+  <div class="info"><span class="kind${p.type === 'digital' ? '' : ' ship'}">${p.type === 'digital' ? 'Digital file' : 'Ships to you'}</span>
+  <h3><a href="${productUrl(p)}">${escH(p.name)}</a></h3>
+  <div class="stars" aria-label="${a.toFixed(1)} out of 5">${starsOf(a)}<i>${p.reviews.length ? `(${p.reviews.length})` : 'No reviews yet'}</i></div>
+  <div class="row"><div class="price">${S.currency}${p.price.toFixed(2)}${p.oldPrice ? `<s>${S.currency}${p.oldPrice.toFixed(2)}</s>` : ''}</div>
+  <button class="add" data-add="${escH(p.id)}" aria-label="Add ${escH(p.name)} to cart"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>`;
+}
+
+app.get('/', (req, res) => render(req, res, 'home'));
+app.get('/shop', (req, res) => {
+  const db = read('products.json', { categories: [] });
+  const cat = db.categories.includes(req.query.cat) ? req.query.cat : '';
+  render(req, res, 'shop', {
+    title: `${cat || 'All products'} | 3Dway`,
+    description: cat === 'Printer Parts' ? 'Nozzles, extruders, build plates and drivers that keep your 3D printer running.'
+      : cat ? 'Tested, ready-to-print STL and 3MF templates with slicer settings included.' : 'Browse every 3D printing template and printer part in the 3Dway catalog.',
+    heading: cat || 'All products', canonical: BASE + '/shop' + (cat ? '?cat=' + encodeURIComponent(cat) : '')
+  });
+});
+app.get('/product/:id/:slug?', (req, res) => {
+  const db = read('products.json', { settings: {}, products: [] });
+  const S = db.settings;
+  const p = db.products.find((x) => x.id === req.params.id);
+  if (!p) return render(req, res, '404', { title: 'Product not found | 3Dway' }, 404);
+  if (req.params.slug !== slug(p.name)) return res.redirect(301, productUrl(p));
+  const a = avgOf(p), n = p.reviews.length, dig = p.type === 'digital';
+  const dist = [5, 4, 3, 2, 1].map((k) => { const c = p.reviews.filter((r) => r.rating === k).length;
+    return `<div class="dbar"><span>${k} ★</span><i><b style="width:${n ? (c / n) * 100 : 0}%"></b></i><span>${c}</span></div>`; }).join('');
+  const related = db.products.filter((x) => x.id !== p.id).sort((x, y) => (y.category === p.category) - (x.category === p.category)).slice(0, 4);
+  const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.long || p.desc, sku: p.id, category: p.category,
+    brand: { '@type': 'Brand', name: '3Dway' }, url: BASE + productUrl(p),
+    offers: { '@type': 'Offer', price: p.price.toFixed(2), priceCurrency: process.env.STRIPE_CURRENCY ? process.env.STRIPE_CURRENCY.toUpperCase() : 'USD', availability: 'https://schema.org/InStock' } };
+  if (n) ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: a.toFixed(1), reviewCount: n };
+  render(req, res, 'product', {
+    title: `${p.name} | 3Dway`, description: p.desc, ogType: 'product', canonical: BASE + productUrl(p),
+    id: p.id, name: p.name, color: p.color, category: p.category, catUrl: '/shop?cat=' + encodeURIComponent(p.category),
+    kind: dig ? 'Digital file' : 'Ships to you', kindClass: dig ? '' : 'ship', badge: p.badge,
+    badgeHtml: p.badge ? `<span class="tag static">${escH(p.badge)}</span>` : '',
+    price: S.currency + p.price.toFixed(2),
+    oldHtml: p.oldPrice ? `<s>${S.currency}${p.oldPrice.toFixed(2)}</s><span class="save">Save ${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : '',
+    starsHtml: starsOf(a), ratingText: n ? `${a.toFixed(1)} · ${n} review${n === 1 ? '' : 's'}` : 'No reviews yet',
+    desc: p.desc, long: p.long || p.desc,
+    highlights: (p.highlights || []).map((h) => `<li>${escH(h)}</li>`).join(''),
+    specs: Object.entries(p.specs || {}).map(([k, v]) => `<tr><th scope="row">${escH(k)}</th><td>${escH(v)}</td></tr>`).join('')
+      + `<tr><th scope="row">Delivery</th><td>${dig ? 'Download link by email right after payment, valid for 7 days' : `Shipped to your address. ${S.currency}${S.shippingFee} shipping, free over ${S.currency}${S.freeShippingOver}`}</td></tr>`,
+    delivery: dig ? 'Instant download. Your files arrive by email as soon as payment is confirmed.'
+      : `Ships in 1 to 3 business days. Free shipping on printer parts over ${S.currency}${S.freeShippingOver}.`,
+    avg: a.toFixed(1), reviewCount: n, reviewLabel: n === 1 ? '1 review' : `${n} reviews`, distHtml: dist,
+    reviewsHtml: p.reviews.map((r) => `<article class="rline"><div class="stars" aria-label="${r.rating} out of 5">${starsOf(r.rating)}</div><p>${escH(r.text)}</p><footer><b>${escH(r.name)}</b><time datetime="${escH(r.date)}">${fmtDate(r.date)}</time></footer></article>`).join('')
+      || '<p class="note">No reviews yet. Bought this? Tell other makers how it went.</p>',
+    relatedHtml: related.map((x) => cardHtml(x, S)).join(''),
+    jsonld: JSON.stringify(ld).replace(/</g, '\\u003c')
+  });
+});
+app.get('/about', (req, res) => render(req, res, 'about', { title: 'About us | 3Dway', description: 'Who we are, why we test every file before we sell it, and how we help makers print with confidence.' }));
+app.get('/contact', (req, res) => render(req, res, 'contact', { title: 'Contact | 3Dway', description: 'Questions about an order, a file or a printer part? Write to us, call us or visit the workshop.' }));
+app.get('/faq', (req, res) => render(req, res, 'faq', { title: 'FAQ | 3Dway', description: 'Payment, downloads, shipping, returns and printer compatibility: answers to common questions.' }));
+app.get('/legal', (req, res) => render(req, res, 'legal', { title: 'Legal notice | 3Dway', description: 'Publisher, hosting and intellectual property information for the 3Dway store.' }));
+app.get('/privacy', (req, res) => render(req, res, 'privacy', { title: 'Privacy policy | 3Dway', description: 'What personal data 3Dway collects, why, how long we keep it and how to exercise your rights.' }));
+app.get('/blog', (req, res) => {
+  const posts = read('posts.json', []);
+  render(req, res, 'blog', { title: 'Blog | 3Dway', description: 'Printing guides and tips from the 3Dway workshop.',
+    postsHtml: posts.map((x) => `<article class="post-card"><a class="thumb" href="/blog/${escH(x.slug)}" aria-hidden="true" tabindex="-1"><span class="art" data-art="${escH(x.product)}" data-view="bed"></span></a>
+      <div><time datetime="${escH(x.date)}">${fmtDate(x.date)}</time> <span class="note">${x.mins} min read</span><h2><a href="/blog/${escH(x.slug)}">${escH(x.title)}</a></h2><p>${escH(x.excerpt)}</p><a class="more" href="/blog/${escH(x.slug)}">Read the guide</a></div></article>`).join('') });
+});
+app.get('/blog/:slug', (req, res) => {
+  const posts = read('posts.json', []), x = posts.find((q) => q.slug === req.params.slug);
+  if (!x) return render(req, res, '404', { title: 'Page not found | 3Dway' }, 404);
+  const db = read('products.json', { settings: {}, products: [] }), p = db.products.find((q) => q.id === x.product);
+  render(req, res, 'post', { title: `${x.title} | 3Dway`, description: x.excerpt, ogType: 'article', postTitle: x.title, date: x.date, dateText: fmtDate(x.date), mins: x.mins,
+    body: x.body, productCard: p ? cardHtml(p, db.settings) : '',
+    otherHtml: posts.filter((q) => q !== x).map((q) => `<li><a href="/blog/${escH(q.slug)}">${escH(q.title)}</a></li>`).join('') });
+});
+app.get('/robots.txt', (req, res) => res.type('text').send(`User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: ${BASE}/sitemap.xml\n`));
+app.get('/sitemap.xml', (req, res) => {
+  const db = read('products.json', { products: [], categories: [] }), posts = read('posts.json', []);
+  const urls = ['/', '/shop', ...db.categories.map((c) => '/shop?cat=' + encodeURIComponent(c)), ...db.products.map(productUrl),
+    '/about', '/blog', ...posts.map((q) => '/blog/' + q.slug), '/faq', '/contact', '/legal', '/privacy'];
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${escH(BASE + u)}</loc></url>`).join('')}</urlset>`);
+});
+
+app.post('/api/contact', async (req, res) => {
+  const name = clean(req.body.name, 80), email = clean(req.body.email, 120).toLowerCase(), topic = clean(req.body.topic, 40), message = clean(req.body.message, 2000);
+  if (!name || !emailOk(email) || message.length < 10) return res.status(400).json({ error: 'Add your name, a valid email and a message of at least 10 characters.' });
+  const list = read('messages.json', []);
+  list.push({ date: new Date().toISOString(), name, email, topic, message });
+  write('messages.json', list);
+  const to = (read('products.json', { settings: {} }).settings.contact || {}).email;
+  if (to) { try { await sendMail(to, `Contact form: ${topic || 'message'} from ${name}`, `<p>From ${name} (${email})</p><p>${message.replace(/\n/g, '<br>')}</p>`); } catch (e) { console.error('Email failed:', e.message); } }
+  res.json({ ok: true });
+});
 
 // ---------- Store API ----------
 app.get('/api/products', (req, res) => {
@@ -126,7 +247,7 @@ app.post('/api/orders', async (req, res) => {
       if (shipping) line_items.push({ quantity: 1, price_data: { currency: cur, product_data: { name: 'Shipping' }, unit_amount: Math.round(shipping * 100) } });
       const session = await stripe.checkout.sessions.create({
         mode: 'payment', line_items, customer_email: order.customer.email, client_reference_id: order.id,
-        success_url: `${BASE}/?order=${order.id}`, cancel_url: `${BASE}/#shop`
+        success_url: `${BASE}/?order=${order.id}`, cancel_url: `${BASE}/shop`
       });
       return res.json({ ok: true, orderId: order.id, total: order.total, url: session.url });
     } catch (e) {
@@ -181,5 +302,7 @@ app.post('/api/admin/products', auth, (req, res) => {
   old ? Object.assign(old, p) : db.products.push(p);
   write('products.json', db); res.json({ ok: true });
 });
+
+app.use((req, res) => render(req, res, '404', { title: 'Page not found | 3Dway' }, 404));
 
 app.listen(PORT, () => console.log(`3Dway store running at ${BASE}`));

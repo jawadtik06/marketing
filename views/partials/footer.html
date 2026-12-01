@@ -1,0 +1,37 @@
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div class="fbrand">
+      <a class="logo" href="/" aria-label="3Dway home">{{>logo}}<span>3Dway</span></a>
+      <p>Tested 3D printing templates and the printer parts that keep your machine running.</p>
+      <div class="social" aria-label="Social media">
+        <a href="https://www.instagram.com/" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
+        <a href="https://www.youtube.com/" aria-label="YouTube" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></a>
+        <a href="https://www.facebook.com/" aria-label="Facebook" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9a.5.5 0 0 1 .5-.5"/></svg></a>
+      </div>
+    </div>
+    <nav aria-label="Shop"><h2>Shop</h2><a href="/shop">All products</a><a href="/shop?cat=3D%20Templates">3D templates</a><a href="/shop?cat=Printer%20Parts">Printer parts</a></nav>
+    <nav aria-label="Help"><h2>Help</h2><a href="/faq">FAQ</a><a href="/faq#shipping">Shipping and returns</a><a href="/contact">Contact us</a></nav>
+    <nav aria-label="Company"><h2>Company</h2><a href="/about">About us</a><a href="/blog">Blog</a><a href="/legal">Legal notice</a><a href="/privacy">Privacy policy</a></nav>
+    <div class="fnews">
+      <h2>Newsletter</h2>
+      <p>New files, printing tips and deals. One email a month.</p>
+      <form class="nl" data-api="/api/newsletter" data-ok="You're subscribed. Watch your inbox for new drops.">
+        <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
+        <button class="btn sm">Subscribe</button>
+      </form>
+      <div class="msg" role="status"></div>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true">3Dway</div>
+  <div class="wrap fbottom">
+    <span>&copy; {{year}} 3Dway. {{vatNote}}</span>
+    <span>Pay by card, PayPal or cash on delivery. We never store card numbers.</span>
+  </div>
+</footer>
+
+<dialog id="cd" aria-label="Cart"><div class="dlg" id="cdBody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT">Added to cart</span><button type="button" id="toastBtn">View cart</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="/assets/common.js"></script>
+<script type="module" src="/assets/scene.js"></script>

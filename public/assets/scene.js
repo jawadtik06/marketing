@@ -277,15 +277,18 @@ function lights(scene) {
 /* ---------------------------------------------------------------
    Boot
 ---------------------------------------------------------------- */
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-} catch (e) { console.warn('WebGL unavailable, using flat illustrations.', e); }
+let webgl = false, renderer = null;
+try { const c = document.createElement('canvas'); webgl = !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { webgl = false }
+if (!webgl) console.warn('WebGL unavailable, using flat illustrations.');
+if (webgl && $('#stage')) {
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }) } catch (e) { console.warn(e) }
+}
 
+/* ---------- Hero (home page only) ---------- */
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.0;
   const stage = $('#stage');
   stage.appendChild(renderer.domElement);
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -294,21 +297,21 @@ if (renderer) {
   /* ---------- Hero scene ---------- */
   const scene = new THREE.Scene();
   scene.environment = envTex;
-  scene.fog = new THREE.Fog(0x0E1B28, 10, 24);
+  scene.fog = new THREE.Fog(0xE6ECF1, 12, 30);
   lights(scene);
   const camera = new THREE.PerspectiveCamera(30, 1, .1, 100);
   const printer = new THREE.Group(), table = new THREE.Group();
   printer.add(table); scene.add(printer);
 
   // floor grid
-  const grid = new THREE.GridHelper(40, 80, 0x2b4a66, 0x1d3348);
-  grid.material.transparent = true; grid.material.opacity = .5; grid.position.y = -.12; scene.add(grid);
+  const grid = new THREE.GridHelper(40, 80, 0xa9bccb, 0xc6d3de);
+  grid.material.transparent = true; grid.material.opacity = .8; grid.position.y = -.12; scene.add(grid);
   // build plate + volume
   const bed = new THREE.Mesh(new RoundedBoxGeometry(3, .12, 3, 3, .04),
     new THREE.MeshStandardMaterial({ map: bedTex(), roughness: .8, metalness: .1, envMapIntensity: .25 }));
   bed.position.y = -.06; table.add(bed);
   const vol = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3, 3.3, 3)),
-    new THREE.LineBasicMaterial({ color: 0x3fd3e4, transparent: true, opacity: .14 }));
+    new THREE.LineBasicMaterial({ color: 0x007c8c, transparent: true, opacity: .22 }));
   vol.position.y = 1.65; table.add(vol);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = .002; table.add(shadow);
@@ -325,12 +328,12 @@ if (renderer) {
   }
   // the mesh, as the STL file would show it
   const wireMat = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uScan: { value: 0 }, uOpacity: { value: 0 }, uColor: { value: new THREE.Color('#3FD3E4') } },
+    transparent: true, depthWrite: false,
+    uniforms: { uScan: { value: 0 }, uOpacity: { value: 0 }, uColor: { value: new THREE.Color('#007C8C') } },
     vertexShader: 'varying float vy; void main(){ vy = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: `uniform float uScan, uOpacity; uniform vec3 uColor; varying float vy;
       void main(){ if (vy > uScan) discard; float e = smoothstep(uScan - .18, uScan, vy);
-      gl_FragColor = vec4(mix(uColor, vec3(1.0), e), uOpacity * (.45 + .55 * e)); }`
+      gl_FragColor = vec4(mix(uColor, vec3(.95, .45, .2), e), uOpacity * (.5 + .5 * e)); }`
   });
   const wire = new THREE.LineSegments(new THREE.WireframeGeometry(V.geo), wireMat);
   table.add(wire);
@@ -501,8 +504,11 @@ if (renderer) {
     renderer.render(scene, camera);
   }
   frame();
+}
 
-  /* ---------- Thumbnails + product viewer ---------- */
+/* ---------- Thumbnails, gallery stills and the product viewer (every page) ---------- */
+if (webgl) {
+  const tmp = new THREE.Vector3();
   const tr = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   tr.setPixelRatio(1); tr.setSize(640, 640, false);
   tr.toneMapping = THREE.ACESFilmicToneMapping; tr.toneMappingExposure = 1.1;
@@ -510,29 +516,43 @@ if (renderer) {
   const tCam = new THREE.PerspectiveCamera(28, 1, .1, 100);
   const tShadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false }));
   tShadow.rotation.x = -Math.PI / 2;
+  // a build plate for the "on the bed" view
+  const tBed = new THREE.Mesh(new RoundedBoxGeometry(1, .06, 1, 3, .01),
+    new THREE.MeshStandardMaterial({ map: bedTex(), roughness: .8, metalness: .1, envMapIntensity: .3 }));
   const cache = new Map();
-  const keyOf = p => `${p.id}|${p.shape}|${p.color}|${p.type}|${p.name}`;
-  function thumb(p) {
-    const k = keyOf(p);
+  const VIEWS = { card: [.75, .52, 1.02], front: [0, .1, 1.04], top: [.25, 1.2, 1.0], bed: [.7, .5, 1.05] };
+  const keyOf = (p, v) => `${p.id}|${p.shape}|${p.color}|${p.type}|${p.name}|${v}`;
+  function thumb(p, view = 'card') {
+    if (!VIEWS[view]) view = 'card';
+    const k = keyOf(p, view);
     if (cache.has(k)) return cache.get(k);
     let url = null;
     try {
       const M = buildProduct(p);
       tScene.add(M.group);
-      const size = M.box.getSize(tmp); tShadow.scale.set(size.x * 1.6, size.z * 1.6, 1); tShadow.position.set(...M.box.getCenter(new THREE.Vector3()).toArray()); tShadow.position.y = .001;
+      const size = M.box.getSize(tmp), center = M.box.getCenter(new THREE.Vector3());
+      tShadow.scale.set(size.x * 1.6, size.z * 1.6, 1); tShadow.position.set(center.x, .001, center.z);
       tScene.add(tShadow);
-      fitCamera(tCam, M.box, .75, .52, 1.02);
+      let box = M.box;
+      if (view === 'bed') {
+        const side = Math.max(size.x, size.z) * 1.5;
+        tBed.scale.set(side, 1, side); tBed.position.set(center.x, -.031, center.z);
+        tScene.add(tBed);
+        box = M.box.clone().union(new THREE.Box3().setFromObject(tBed));
+      }
+      const [az, el, pad] = VIEWS[view];
+      fitCamera(tCam, box, az, el, view === 'bed' ? .92 : pad);
       tr.render(tScene, tCam);
       url = tr.domElement.toDataURL('image/webp', .9);
       if (!url.startsWith('data:image/webp')) url = tr.domElement.toDataURL('image/png');
-      tScene.remove(M.group, tShadow);
+      tScene.remove(M.group, tShadow, tBed);
       M.group.traverse(o => { if (o.geometry) o.geometry.dispose() }); M.mats.forEach(m => m.dispose());
     } catch (err) { console.warn('3D thumbnail failed', err) }
     cache.set(k, url);
     return url;
   }
 
-  // one shared viewer renderer, moved into whichever dialog is open
+  // one shared viewer renderer, moved into whichever element asks for it
   let VW = null;
   function mountViewer(el, p) {
     unmountViewer();
@@ -543,14 +563,15 @@ if (renderer) {
       const cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
       const ctl = new OrbitControls(cam, r.domElement);
       ctl.enableDamping = true; ctl.autoRotateSpeed = 1.6; ctl.enablePan = false;
-      const sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false }));
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false, opacity: .6 }));
       sh.rotation.x = -Math.PI / 2; s.add(sh);
-      VW = { r, s, cam, ctl, sh, raf: 0, model: null, ro: null, tween: null };
+      VW = { r, s, cam, ctl, sh, raf: 0, model: null, ro: null, io: null, tween: null, el: null, visible: true };
     }
+    VW.el = el;
     const M = buildProduct(p);
     VW.model = M; VW.s.add(M.group);
     const size = M.box.getSize(new THREE.Vector3()), center = M.box.getCenter(new THREE.Vector3());
-    VW.sh.scale.set(size.x * 1.7, size.z * 1.7, 1); VW.sh.position.set(center.x, .001, center.z);
+    VW.sh.scale.set(size.x * 1.5, size.z * 1.5, 1); VW.sh.position.set(center.x, .001, center.z);
     const c = fitCamera(VW.cam, M.box, .75, .45, 1.15);
     VW.ctl.target.copy(c); VW.ctl.autoRotate = !REDUCE;
     VW.ctl.minDistance = VW.cam.position.distanceTo(c) * .45; VW.ctl.maxDistance = VW.cam.position.distanceTo(c) * 2.2;
@@ -573,16 +594,18 @@ if (renderer) {
     }
     const resize = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; VW.r.setSize(w, h, false); VW.cam.aspect = w / h; VW.cam.updateProjectionMatrix() };
     VW.ro = new ResizeObserver(resize); VW.ro.observe(el); resize();
-    const loop = () => { VW.raf = requestAnimationFrame(loop); VW.ctl.update(); VW.r.render(VW.s, VW.cam) };
+    // only draw while the viewer is on screen
+    VW.io = new IntersectionObserver(([e]) => { VW.visible = e.isIntersecting }); VW.io.observe(el);
+    const loop = () => { VW.raf = requestAnimationFrame(loop); if (!VW.visible) return; VW.ctl.update(); VW.r.render(VW.s, VW.cam) };
     loop();
-    // drop the static poster once the live view is drawing
-    requestAnimationFrame(() => el.querySelectorAll(':scope > img, :scope > svg').forEach(n => n.remove()));
   }
   function unmountViewer() {
     if (!VW || !VW.model) return;
     cancelAnimationFrame(VW.raf);
     if (VW.tween) { VW.tween.kill(); VW.tween = null }
     if (VW.ro) VW.ro.disconnect();
+    if (VW.io) VW.io.disconnect();
+    if (VW.el) VW.el.querySelectorAll(':scope > .vhint, :scope > .vctl').forEach(n => n.remove());
     VW.s.remove(VW.model.group);
     VW.model.group.traverse(o => { if (o.geometry) o.geometry.dispose() }); VW.model.mats.forEach(m => m.dispose());
     VW.model = null;

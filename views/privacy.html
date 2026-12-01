@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{>head}}
+</head>
+<body class="page">
+{{>header}}
+<main id="main">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Privacy policy</span></nav>
+    <h1>Privacy policy</h1>
+    <p>What we collect, why, and how to control it.</p>
+  </div></div>
+  <section><div class="wrap prose narrow">
+    <h2>Who is responsible</h2>
+    <p>{{company}}, {{address}}. Contact: <a href="mailto:{{email}}">{{email}}</a>.</p>
+    <h2>What we collect and why</h2>
+    <ul>
+      <li><b>Orders:</b> your name, email and, for printer parts, your delivery address. We use them to process your order, send your files and deliver parts.</li>
+      <li><b>Newsletter:</b> your email, only if you subscribe. Every email has an unsubscribe link.</li>
+      <li><b>Reviews:</b> the name and text you choose to publish.</li>
+      <li><b>Contact form:</b> your name, email and message, used only to reply to you.</li>
+      <li><b>Cart:</b> your cart is saved in your own browser (local storage), not on our server.</li>
+    </ul>
+    <p>We don't use advertising trackers. Card and PayPal details are handled by the payment provider and never reach our server.</p>
+    <h2>How long we keep it</h2>
+    <p>Order records are kept as long as accounting law requires. Newsletter emails are kept until you unsubscribe. Contact messages are deleted after 12 months.</p>
+    <h2>Who we share it with</h2>
+    <p>Only the services needed to run the store: the payment provider (Stripe or PayPal), our email provider and the delivery carrier for physical orders.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your personal data, or object to its use, by writing to <a href="mailto:{{email}}">{{email}}</a>. In Morocco, this processing falls under law 09-08 and you can contact the CNDP. If you live in the European Union, the GDPR also applies.</p>
+  </div></section>
+</main>
+{{>footer}}
+</body>
+</html>

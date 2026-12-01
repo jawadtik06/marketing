@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{>head}}
+<script type="application/ld+json">{{{jsonld}}}</script>
+</head>
+<body class="page product-page">
+{{>header}}
+<main id="main" data-product="{{id}}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/shop">Shop</a><span aria-hidden="true">/</span><a href="{{catUrl}}">{{category}}</a><span aria-hidden="true">/</span><span aria-current="page">{{name}}</span></nav>
+
+    <div class="pmain">
+      <div class="gallery">
+        <div class="stagebox" id="viewer" style="--c:{{color}}">
+          <span class="art" data-art="{{id}}" data-view="card"></span>
+          {{{badgeHtml}}}
+        </div>
+        <div class="gthumbs" role="tablist" aria-label="Product views">
+          <button role="tab" aria-selected="true" data-gview="3d" style="--c:{{color}}"><span class="art" data-art="{{id}}" data-view="card"></span><em>3D view</em></button>
+          <button role="tab" aria-selected="false" data-gview="front" style="--c:{{color}}"><span class="art" data-art="{{id}}" data-view="front"></span><em>Front</em></button>
+          <button role="tab" aria-selected="false" data-gview="top" style="--c:{{color}}"><span class="art" data-art="{{id}}" data-view="top"></span><em>Top</em></button>
+          <button role="tab" aria-selected="false" data-gview="bed" style="--c:{{color}}"><span class="art" data-art="{{id}}" data-view="bed"></span><em>On a bed</em></button>
+        </div>
+      </div>
+
+      <div class="buybox" id="buybox">
+        <span class="kind {{kindClass}}">{{kind}}</span>
+        <h1>{{name}}</h1>
+        <a class="rating" href="#reviews"><span class="stars">{{starsHtml}}</span> {{ratingText}}</a>
+        <div class="pprice"><span class="price">{{price}}</span>{{{oldHtml}}}</div>
+        <p class="vat">{{vatNote}}</p>
+        <p class="lead">{{desc}}</p>
+        <ul class="hl">{{{highlights}}}</ul>
+        <div class="buyrow">
+          <div class="qtybox" aria-label="Quantity"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input id="qty" type="number" min="1" max="20" value="1" aria-label="Quantity"><button type="button" data-step="1" aria-label="Increase quantity">+</button></div>
+          <button class="btn" id="addBtn" data-add-qty="{{id}}">Add to cart</button>
+        </div>
+        <button class="btn ghost wide" id="buyNow">Buy now</button>
+        <ul class="assure">
+          <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>{{delivery}}</li>
+          <li><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment by card, PayPal or cash on delivery.</li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Questions? <a href="/contact">Ask a maker</a> or read the <a href="/faq">FAQ</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <nav class="subnav" aria-label="Product sections"><div class="wrap"><a href="#details">Description</a><a href="#specs">Specifications</a><a href="#reviews">Reviews ({{reviewCount}})</a><a href="#related">You may also like</a></div></nav>
+
+  <div class="wrap pdetails">
+    <section id="details" aria-labelledby="dT"><h2 id="dT">Description</h2><p>{{long}}</p></section>
+    <section id="specs" aria-labelledby="sT"><h2 id="sT">Specifications</h2><table class="spec"><tbody>{{{specs}}}</tbody></table></section>
+  </div>
+
+  <section id="reviews" class="wrap previews" aria-labelledby="rT">
+    <h2 id="rT">Customer reviews</h2>
+    <div class="rgrid">
+      <aside class="rsum">
+        <div class="big">{{avg}}<small>out of 5</small></div>
+        <div class="stars">{{starsHtml}}</div>
+        <p class="note">Based on {{reviewLabel}}</p>
+        <div class="dist">{{{distHtml}}}</div>
+        <form class="f" id="revForm" data-rev="{{id}}">
+          <h3>Write a review</h3>
+          <input name="name" placeholder="Your name" aria-label="Your name" required maxlength="50">
+          <select name="rating" aria-label="Rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>
+          <textarea name="text" rows="3" placeholder="How did it print or fit?" aria-label="Review" required maxlength="500"></textarea>
+          <div class="err" role="alert"></div><button class="btn ghost">Post review</button>
+        </form>
+      </aside>
+      <div class="rlist">{{{reviewsHtml}}}</div>
+    </div>
+  </section>
+
+  <section id="related" class="wrap related" aria-labelledby="relT">
+    <div class="head"><div><h2 id="relT">You may also like</h2><p>Parts and files that go well with this one.</p></div><a class="link" href="/shop">View all products</a></div>
+    <div class="grid">{{{relatedHtml}}}</div>
+  </section>
+
+  <div class="stickybuy" id="stickybuy" aria-hidden="true"><div class="wrap"><span class="sn">{{name}}</span><span class="price">{{price}}</span><button class="btn sm" data-add-qty="{{id}}" tabindex="-1">Add to cart</button></div></div>
+</main>
+{{>footer}}
+<script src="/assets/product.js"></script>
+</body>
+</html>

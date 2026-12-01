@@ -4,7 +4,16 @@
     "shippingFee": 6.5,
     "freeShippingOver": 60,
     "promoCode": "WAY10",
-    "promoPercent": 10
+    "promoPercent": 10,
+    "vatNote": "All prices include VAT (TTC).",
+    "contact": {
+      "email": "hello@3dway.store",
+      "phone": "+212 5 37 00 00 00",
+      "address": "Workshop 12, Avenue de France, Agdal, Rabat, Morocco",
+      "hours": "Monday to Friday, 9:00 to 18:00",
+      "company": "3Dway SARL (fictional company for a course project)",
+      "host": "Your hosting provider, address and phone"
+    }
   },
   "categories": [
     "3D Templates",
@@ -37,7 +46,25 @@
           "date": "2026-09-30"
         }
       ],
-      "file": "dragon.zip"
+      "file": "dragon.zip",
+      "long": "A print-in-place dragon whose linked segments move straight off the bed. There is nothing to glue or assemble: every joint is printed already connected, with clearances tuned for a 0.4 mm nozzle. Three sizes cover everything from a desk toy to a full-arm showpiece.",
+      "highlights": [
+        "Print-in-place joints, no assembly",
+        "No supports needed",
+        "Small, medium and large sizes included",
+        "Tested on Ender 3, Prusa MK4 and Bambu A1"
+      ],
+      "specs": {
+        "File formats": "STL and 3MF",
+        "Sizes": "120 mm, 220 mm, 340 mm long",
+        "Layer height": "0.2 mm",
+        "Nozzle": "0.4 mm",
+        "Supports": "None",
+        "Print time (medium)": "About 2 h 40 min",
+        "Filament (medium)": "About 38 g of PLA",
+        "Minimum bed": "220 × 220 mm",
+        "License": "Personal use"
+      }
     },
     {
       "id": "t2",
@@ -59,7 +86,25 @@
           "date": "2026-10-02"
         }
       ],
-      "file": "desk-organizer.zip"
+      "file": "desk-organizer.zip",
+      "long": "Twelve modular trays, cups and drawers that snap onto a 42 mm grid, so you can rearrange your desk without reprinting anything. Every part fits a 220 × 220 mm bed and prints flat without supports.",
+      "highlights": [
+        "12 parts on a shared 42 mm grid",
+        "Fits 220 × 220 mm beds",
+        "Prints flat, no supports",
+        "Scale-friendly 3MF files included"
+      ],
+      "specs": {
+        "File formats": "STL and 3MF",
+        "Parts": "12",
+        "Grid unit": "42 mm",
+        "Largest part": "210 × 126 × 60 mm",
+        "Layer height": "0.2 to 0.28 mm",
+        "Supports": "None",
+        "Total filament": "About 420 g of PLA",
+        "Total print time": "About 16 h",
+        "License": "Personal use"
+      }
     },
     {
       "id": "t3",
@@ -81,7 +126,24 @@
           "date": "2026-11-05"
         }
       ],
-      "file": "spiral-vases.zip"
+      "file": "spiral-vases.zip",
+      "long": "Eight vase-mode designs made for single-wall spiral printing. Each one finishes in under three hours and looks best in silk or translucent filament. Ready-made profiles for Cura and PrusaSlicer set the spiral mode, speed and flow for you.",
+      "highlights": [
+        "8 designs, each under 3 hours",
+        "Single-wall spiral (vase) mode",
+        "Cura and PrusaSlicer profiles included",
+        "Watertight with a solid bottom"
+      ],
+      "specs": {
+        "File formats": "STL plus slicer profiles",
+        "Designs": "8",
+        "Heights": "140 to 220 mm",
+        "Print mode": "Spiral vase, single wall",
+        "Nozzle": "0.4 to 0.6 mm",
+        "Print time": "Under 3 h each",
+        "Filament": "25 to 60 g each",
+        "License": "Personal use"
+      }
     },
     {
       "id": "t4",
@@ -96,7 +158,24 @@
       "image": "",
       "desc": "Full 32-piece set with board, optimized for two-color printing. Commercial license available on request.",
       "reviews": [],
-      "file": "chess-set.zip"
+      "file": "chess-set.zip",
+      "long": "A complete 32-piece chess set with a four-tile board, designed for two-colour printing. Pieces are weighted with an optional hidden pocket for coins or washers so they sit firmly on the board.",
+      "highlights": [
+        "32 pieces and a 4-tile board",
+        "Optimized for two colours",
+        "Optional weight pockets in every piece",
+        "Commercial license available on request"
+      ],
+      "specs": {
+        "File formats": "STL and 3MF",
+        "Pieces": "32 plus board",
+        "King height": "95 mm",
+        "Board": "280 × 280 mm in 4 tiles",
+        "Colours": "2 (single or multi-material)",
+        "Supports": "None",
+        "Total filament": "About 350 g",
+        "License": "Personal use, commercial on request"
+      }
     },
     {
       "id": "p1",
@@ -123,7 +202,23 @@
           "text": "Good quality, fast delivery.",
           "date": "2026-10-08"
         }
-      ]
+      ],
+      "long": "Ten MK8 brass nozzles from 0.2 to 0.8 mm, so you can switch between fine detail and fast draft prints. Each nozzle is machined with a polished bore for consistent flow, and the set comes with cleaning needles in a labelled storage case.",
+      "highlights": [
+        "10 nozzles from 0.2 to 0.8 mm",
+        "MK8 / M6 thread for Creality and clones",
+        "Cleaning needles and labelled case included",
+        "Ships in 1 to 3 business days"
+      ],
+      "specs": {
+        "Material": "Brass",
+        "Thread": "M6 (MK8)",
+        "Filament diameter": "1.75 mm",
+        "Sizes": "0.2, 0.3, 0.4 ×4, 0.5, 0.6, 0.8 mm",
+        "Max temperature": "260 °C",
+        "Compatible with": "Ender 3 / 5, CR-10, Anet, Tronxy (MK8)",
+        "In the box": "10 nozzles, 5 cleaning needles, storage case"
+      }
     },
     {
       "id": "p2",
@@ -144,7 +239,24 @@
           "text": "TPU prints finally work. Easy to install.",
           "date": "2026-11-11"
         }
-      ]
+      ],
+      "long": "An all-metal dual-gear direct drive extruder that grips filament from both sides. The short filament path makes flexible TPU print reliably, and the 3:1 gear ratio gives steady pressure for PLA and PETG.",
+      "highlights": [
+        "Dual-gear grip on both sides of the filament",
+        "Prints TPU, PLA, PETG and ABS",
+        "3:1 reduction for steady extrusion",
+        "Mounting plate and screws included"
+      ],
+      "specs": {
+        "Type": "Dual-gear direct drive",
+        "Gear ratio": "3:1",
+        "Body": "CNC aluminium",
+        "Filament diameter": "1.75 mm",
+        "Motor": "NEMA 17 (not included)",
+        "Weight": "210 g",
+        "Compatible with": "Ender 3 / 3 Pro / V2, CR-10",
+        "In the box": "Extruder, mounting plate, screws, guide"
+      }
     },
     {
       "id": "p3",
@@ -165,7 +277,23 @@
           "text": "Great first-layer adhesion.",
           "date": "2026-09-14"
         }
-      ]
+      ],
+      "long": "A 235 × 235 mm spring-steel sheet with a smooth PEI surface and a magnetic base. Prints stick while the bed is hot and release on their own as it cools, and the sheet flexes to pop off stubborn parts.",
+      "highlights": [
+        "Parts release when the bed cools",
+        "Flexible spring steel",
+        "Magnetic base with 3M adhesive",
+        "Rated to 110 °C"
+      ],
+      "specs": {
+        "Size": "235 × 235 mm",
+        "Surface": "Smooth PEI",
+        "Sheet": "0.5 mm spring steel",
+        "Base": "Magnetic sheet with 3M adhesive",
+        "Max temperature": "110 °C",
+        "Compatible with": "Ender 3 series, Ender 5, Neptune 2 / 3",
+        "In the box": "Steel sheet, magnetic base"
+      }
     },
     {
       "id": "p4",
@@ -179,7 +307,23 @@
       "color": "#4A6FA5",
       "image": "",
       "desc": "Quiet, stall-guard capable driver module. Pack of 2 with heatsinks.",
-      "reviews": []
+      "reviews": [],
+      "long": "Two TMC2209 stepper drivers that make your printer's motors nearly silent. StealthChop2 removes the whine, and StallGuard4 enables sensorless homing on boards that support it. Heatsinks are included.",
+      "highlights": [
+        "Near-silent motors with StealthChop2",
+        "Sensorless homing with StallGuard4",
+        "Up to 1/256 microstepping",
+        "Pack of 2 with heatsinks"
+      ],
+      "specs": {
+        "Driver": "TMC2209",
+        "Current": "2 A RMS, 2.8 A peak",
+        "Microstepping": "Up to 1/256",
+        "Modes": "StealthChop2, SpreadCycle, StallGuard4",
+        "Voltage": "4.75 to 29 V",
+        "Pinout": "StepStick",
+        "In the box": "2 drivers, 2 heatsinks"
+      }
     }
   ]
 }

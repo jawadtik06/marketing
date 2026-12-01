@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{>head}}
+</head>
+<body class="home">
+<div id="stage" aria-hidden="true"></div>
+{{>header}}
+
+<main id="main">
+  <section class="hero" id="hero" aria-labelledby="heroT">
+    <div class="wrap">
+      <h1 id="heroT" aria-label="Print it. Fix it. Make it yours.">
+        <span class="ln" style="--d:.15s" aria-hidden="true"><span>Print it.</span></span>
+        <span class="ln" style="--d:.55s" aria-hidden="true"><span>Fix it.</span></span>
+        <span class="ln" style="--d:.95s" aria-hidden="true"><span>Make it yours.</span></span>
+      </h1>
+      <p class="lede">Tested 3D templates ready for your slicer, and printer parts that keep your machine running. Digital files arrive by email right after payment.</p>
+      <div class="ctas"><a class="btn" href="/shop">Shop the catalog</a><a class="btn ghost" href="#how">See how it works</a></div>
+    </div>
+    <div class="scrub" id="scrub" hidden>
+      <div class="read" aria-hidden="true">
+        <div><b id="layerN">0</b>of <span id="layerT">240</span> layers</div>
+        <div class="hint">Drag to scrub the layers</div>
+        <div><b id="layerH">0.0</b>mm high</div>
+      </div>
+      <div class="track" id="track" role="slider" tabindex="0" aria-label="Print layer preview" aria-valuemin="0" aria-valuemax="240" aria-valuenow="0">
+        <div class="ticks"></div><div class="rail"><div class="fill" id="fill"></div></div><div class="thumb" id="sthumb"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust"><div class="wrap tin">
+    <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment<small>Card, PayPal or cash on delivery</small></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Instant download<small>Files emailed after checkout</small></div>
+    <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Free shipping<small>On printer parts over {{currency}}{{freeShip}}</small></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Tested designs<small>Every file printed before it's sold</small></div>
+  </div></div>
+
+  <div class="story" id="how">
+    <div class="step"><div class="wrap"><div class="copy">
+      <div class="num">Step 1 of 3</div>
+      <h2>Pick a file we've already printed</h2>
+      <p>Every template starts as a clean, watertight mesh. We print each one on our own machines before it goes on sale, so you don't waste a spool finding out.</p>
+      <ul class="facts"><li>STL and 3MF</li><li>Watertight meshes</li><li>Multiple sizes</li></ul>
+    </div></div></div>
+    <div class="step"><div class="wrap"><div class="copy">
+      <div class="num">Step 2 of 3</div>
+      <h2>Slice it with settings that work</h2>
+      <p>Files come with the layer height, wall count and supports we used. Load the profile into Cura or PrusaSlicer and the layers are ready to go.</p>
+      <ul class="facts"><li>0.2 mm layers</li><li>Slicer profiles included</li><li>Support-free where possible</li></ul>
+    </div></div></div>
+    <div class="step"><div class="wrap"><div class="copy">
+      <div class="num">Step 3 of 3</div>
+      <h2>Print it and hold it</h2>
+      <p>Hit print and come back to a finished part. If your printer needs a fix along the way, the nozzles, extruders and build plates in our shop ship to your door.</p>
+      <ul class="facts"><li>Tested on Ender, Prusa and Bambu</li><li>Parts ship in 1 to 3 days</li></ul>
+    </div></div></div>
+  </div>
+
+  <div class="sheet">
+    <section aria-labelledby="catT"><div class="wrap">
+      <div class="head"><div><h2 id="catT">Shop by category</h2><p>Download a file tonight, or get the part your printer needs this week.</p></div></div>
+      <div class="cats" id="catTiles"></div>
+    </div></section>
+
+    <section aria-labelledby="featT" class="tight"><div class="wrap">
+      <div class="head"><div><h2 id="featT">Featured products</h2><p>Best sellers and new arrivals from the catalog.</p></div><a class="link" href="/shop">View all products</a></div>
+      <div class="grid" id="grid"></div>
+    </div></section>
+
+    <section class="about-teaser" aria-labelledby="whoT"><div class="wrap two">
+      <div>
+        <h2 id="whoT">Who we are</h2>
+        <p>3Dway started in a small workshop in Rabat, run by makers who were tired of downloading files that failed halfway through a print. So we started testing every design ourselves, writing down the settings that worked, and selling only what printed cleanly.</p>
+        <a class="link" href="/about">Read our story</a>
+      </div>
+      <div>
+        <h2>Why makers choose us</h2>
+        <ul class="why">
+          <li><b>Printed before it's sold.</b> Every template is printed on our own machines before it goes on sale.</li>
+          <li><b>Settings included.</b> Layer height, supports and slicer profiles come with the files.</li>
+          <li><b>Real help.</b> Stuck on a print? Write to us and a maker who has printed the file answers.</li>
+        </ul>
+      </div>
+    </div></section>
+
+    <section class="tight"><div class="wrap"><div class="promo-band">
+      <div><h2>Take {{promoPercent}}% off your first order</h2><p>Enter the code in your cart before checkout.</p></div>
+      <div class="code"><b id="codeT">{{promoCode}}</b><button id="copyCode" type="button">Copy code</button></div>
+    </div></div></section>
+
+    <section id="reviews" class="tight" aria-labelledby="revT"><div class="wrap">
+      <div class="head"><div><h2 id="revT">What makers say</h2><p>Recent reviews from people printing our files and fitting our parts.</p></div></div>
+      <div class="revs" id="revs" tabindex="0" aria-label="Customer reviews"></div>
+    </div></section>
+
+    <section class="cta-band"><div class="wrap">
+      <h2>Ready for your next print?</h2>
+      <p>Pick a tested file and print it tonight, or start with our free first-layer guide.</p>
+      <div class="ctas"><a class="btn hot" href="/shop">Shop now</a><a class="btn ghost light" href="/blog/perfect-first-layer">Read the first-layer guide</a></div>
+    </div></section>
+  </div>
+</main>
+
+{{>footer}}
+<script src="/assets/home.js"></script>
+</body>
+</html>

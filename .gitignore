@@ -4,3 +4,4 @@ data/orders.json
 data/subscribers.json
 private-files/*
 !private-files/README.txt
+data/messages.json

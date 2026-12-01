@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{>head}}
+</head>
+<body class="page">
+{{>header}}
+<main id="main">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">FAQ</span></nav>
+    <h1>Frequently asked questions</h1>
+    <p>Can't find your answer? <a href="/contact">Ask us directly</a>.</p>
+  </div></div>
+  <section><div class="wrap faq">
+    <nav class="faqnav" aria-label="FAQ topics"><a href="#payment">Payment</a><a href="#downloads">Digital files</a><a href="#shipping">Shipping and returns</a><a href="#printing">Printing help</a></nav>
+    <div>
+      <h2 id="payment">Payment</h2>
+      <details><summary>Is paying online safe?</summary><p>Yes. Card and PayPal payments are entered on the payment provider's secure page, never on our server, and we never store card numbers.</p></details>
+      <details><summary>Which payment methods do you accept?</summary><p>Card and PayPal for every order. Cash on delivery is available for orders that include printer parts.</p></details>
+      <details><summary>How do I use a promo code?</summary><p>Open your cart, enter the code in the promo code field and select Checkout. New customers get {{promoPercent}}% off with the code {{promoCode}}.</p></details>
+      <details><summary>Are prices shown with tax?</summary><p>{{vatNote}} Shipping, when it applies, is shown in the cart before you pay.</p></details>
+
+      <h2 id="downloads">Digital files</h2>
+      <details><summary>When do I get my files?</summary><p>As soon as your payment is confirmed, we email you a download link for each file. Card payments are confirmed instantly. PayPal and cash orders are confirmed when we receive the payment.</p></details>
+      <details><summary>How long do download links work?</summary><p>Each link works for 7 days. If it expires, <a href="/contact">contact us</a> with your order number and we'll send a new one.</p></details>
+      <details><summary>Which file formats do you provide?</summary><p>STL for every template, plus 3MF projects and slicer profiles where listed on the product page.</p></details>
+      <details><summary>Can I sell prints made from your files?</summary><p>Files are for personal use. Some designs, like the chess set, offer a commercial license on request. <a href="/contact">Contact us</a> to ask.</p></details>
+
+      <h2 id="shipping">Shipping and returns</h2>
+      <details><summary>How much is shipping?</summary><p>Shipping on printer parts is {{currency}}{{shipFee}}, and free when your order is over {{currency}}{{freeShip}}. Digital files never have a shipping fee.</p></details>
+      <details><summary>How long does delivery take?</summary><p>Parts ship within 1 to 3 business days. You'll get an email when your order is on its way.</p></details>
+      <details><summary>Can I return a printer part?</summary><p>Yes. Unused parts in their original packaging can be returned within 14 days of delivery. <a href="/contact">Contact us</a> first so we can tell you where to send it.</p></details>
+      <details><summary>Can I get a refund for a digital file?</summary><p>Because files can't be returned once downloaded, sales are final. If a file doesn't print as described, contact us and we'll help you fix it or refund you.</p></details>
+
+      <h2 id="printing">Printing help</h2>
+      <details><summary>Will a file work on my printer?</summary><p>Each product page lists the minimum bed size, nozzle and settings we used. Most files fit a 220 × 220 mm bed.</p></details>
+      <details><summary>Will this part fit my printer?</summary><p>Check the compatibility line in the product's specifications. If your printer isn't listed, ask us before you order.</p></details>
+      <details><summary>My print failed. What now?</summary><p>Send us a photo and your slicer settings. Start with our <a href="/blog/perfect-first-layer">first-layer guide</a>, since most failures begin there.</p></details>
+    </div>
+  </div></section>
+</main>
+{{>footer}}
+</body>
+</html>

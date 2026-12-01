@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{>head}}
+</head>
+<body class="page">
+{{>header}}
+<main id="main">
+  <article class="wrap article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{{postTitle}}</span></nav>
+    <header><h1>{{postTitle}}</h1><p class="note"><time datetime="{{date}}">{{dateText}}</time>, {{mins}} min read</p></header>
+    <div class="two-col">
+      <div class="prose">{{{body}}}</div>
+      <aside>
+        <h2>Featured in this guide</h2>
+        <div class="grid one">{{{productCard}}}</div>
+        <h2>More guides</h2>
+        <ul class="more-list">{{{otherHtml}}}</ul>
+      </aside>
+    </div>
+  </article>
+</main>
+{{>footer}}
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{>head}}
+</head>
+<body class="page">
+{{>header}}
+<main id="main">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Legal notice</span></nav>
+    <h1>Legal notice</h1>
+    <p>Who publishes and hosts this website.</p>
+  </div></div>
+  <section><div class="wrap prose narrow">
+    <h2>Publisher</h2>
+    <p>{{company}}<br>{{address}}<br>Email: <a href="mailto:{{email}}">{{email}}</a><br>Phone: {{phone}}</p>
+    <p>Trade register number, tax ID (ICE) and director of publication: to be completed before going live.</p>
+    <h2>Hosting</h2>
+    <p>{{host}}</p>
+    <h2>Intellectual property</h2>
+    <p>All content on this site, including 3D models, images, text and the 3Dway logo, belongs to 3Dway or its designers. Buying a file gives you a personal-use license. You may not resell or share the files without written permission.</p>
+    <h2>Liability</h2>
+    <p>We test every file and describe every part as accurately as we can. 3D printing results depend on your printer, filament and settings, so we can't guarantee identical results on every machine.</p>
+    <h2>Personal data</h2>
+    <p>How we handle your data is described in our <a href="/privacy">privacy policy</a>.</p>
+  </div></section>
+</main>
+{{>footer}}
+</body>
+</html>
