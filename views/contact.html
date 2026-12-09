@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{>head}}
+</head>
+<body class="page">
+{{>header}}
+<main id="main">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+    <h1>Talk to a maker</h1>
+    <p>Questions about an order, a file that won't print, or which part fits your printer? Write to us.</p>
+  </div></div>
+  <section><div class="wrap contact">
+    <form class="f card-form" data-api="/api/contact" data-ok="Message sent. We'll reply to your email soon." data-reset>
+      <h2>Send a message</h2>
+      <div class="two-in"><label>Name<input name="name" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label></div>
+      <label>Topic<select name="topic"><option>An order</option><option>A file or print problem</option><option>Printer part compatibility</option><option>Commercial license</option><option>Something else</option></select></label>
+      <label>Message<textarea name="message" rows="6" required minlength="10" maxlength="2000" placeholder="Include your order number if you have one."></textarea></label>
+      <div class="msg" role="status"></div>
+      <button class="btn">Send message</button>
+      <p class="note">We use your details only to answer this message. See our <a href="/privacy">privacy policy</a>.</p>
+    </form>
+    <aside class="cinfo">
+      <h2>Other ways to reach us</h2>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
+        <dt>Phone</dt><dd><a href="tel:{{phoneHref}}">{{phone}}</a></dd>
+        <dt>Hours</dt><dd>{{hours}}</dd>
+        <dt>Workshop</dt><dd>{{address}}<br><span class="note">Order pickup by appointment.</span></dd>
+      </dl>
+      <div class="map"><iframe title="Map of the 3Dway workshop" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-6.8640%2C33.9890%2C-6.8420%2C34.0020&amp;layer=mapnik&amp;marker=33.9955%2C-6.8530"></iframe></div>
+      <a class="link" href="https://www.openstreetmap.org/?mlat=33.9955&amp;mlon=-6.8530#map=16/33.9955/-6.8530" rel="noopener">Get directions</a>
+    </aside>
+  </div></section>
+</main>
+{{>footer}}
+</body>
+</html>

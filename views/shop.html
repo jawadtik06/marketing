@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{>head}}
+</head>
+<body class="page">
+{{>header}}
+<main id="main">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page" id="crumbCat">{{heading}}</span></nav>
+    <h1 id="shopT">{{heading}}</h1>
+    <p id="shopD">{{description}}</p>
+  </div></div>
+  <section class="shop"><div class="wrap">
+    <div class="toolbar">
+      <div class="chips" id="cats" role="group" aria-label="Categories"></div>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search products" aria-label="Search products">
+        <select id="sort" aria-label="Sort products"><option value="">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="rate">Top rated</option></select>
+      </div>
+    </div>
+    <p class="count" id="count2" role="status"></p>
+    <div class="grid" id="grid"></div>
+    <p id="empty" class="empty" hidden>No products match that search. Try another word or switch category.</p>
+  </div></section>
+</main>
+{{>footer}}
+<script src="/assets/shop.js"></script>
+</body>
+</html>
