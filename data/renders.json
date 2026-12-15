@@ -1,0 +1,121 @@
+{
+  "t1": {
+    "key": "t1|cube|#00A5B8|digital|Articulated Dragon STL",
+    "views": [
+      "card",
+      "front",
+      "top",
+      "bed"
+    ]
+  },
+  "t2": {
+    "key": "t2|cube|#4A6FA5|digital|Modular Desk Organizer Pack",
+    "views": [
+      "card",
+      "front",
+      "top",
+      "bed"
+    ]
+  },
+  "t3": {
+    "key": "t3|vase|#E8743B|digital|Spiral Vase Collection",
+    "views": [
+      "card",
+      "front",
+      "top",
+      "bed"
+    ]
+  },
+  "t4": {
+    "key": "t4|vase|#2F3E52|digital|Chess Set Template",
+    "views": [
+      "card",
+      "front",
+      "top",
+      "bed"
+    ]
+  },
+  "p1": {
+    "key": "p1|nozzle|#C9962B|physical|Brass Nozzle Set (0.2-0.8 mm)",
+    "views": [
+      "card",
+      "front",
+      "top"
+    ]
+  },
+  "p2": {
+    "key": "p2|gear|#00A5B8|physical|Direct Drive Extruder Kit",
+    "views": [
+      "card",
+      "front",
+      "top"
+    ]
+  },
+  "p3": {
+    "key": "p3|plate|#2F3E52|physical|Flexible Magnetic Build Plate",
+    "views": [
+      "card",
+      "front",
+      "top"
+    ]
+  },
+  "p4": {
+    "key": "p4|gear|#4A6FA5|physical|Silent Stepper Driver (TMC2209)",
+    "views": [
+      "card",
+      "front",
+      "top"
+    ]
+  },
+  "t5": {
+    "key": "t5|vase|#2FA37E|digital|Geometric Planter Set",
+    "views": [
+      "card",
+      "front",
+      "top",
+      "bed"
+    ]
+  },
+  "t6": {
+    "key": "t6|stand|#E8743B|digital|Headphone Stand",
+    "views": [
+      "card",
+      "front",
+      "top",
+      "bed"
+    ]
+  },
+  "t7": {
+    "key": "t7|cube|#7A8CA3|digital|Stackable Storage Bins",
+    "views": [
+      "card",
+      "front",
+      "top",
+      "bed"
+    ]
+  },
+  "p5": {
+    "key": "p5|motor|#2F3E52|physical|NEMA 17 Stepper Motor (42-48)",
+    "views": [
+      "card",
+      "front",
+      "top"
+    ]
+  },
+  "f1": {
+    "key": "f1|spool|#2FB36B|physical|PLA Filament 1 kg (1.75 mm)",
+    "views": [
+      "card",
+      "front",
+      "top"
+    ]
+  },
+  "f2": {
+    "key": "f2|spool|#2E6FD8|physical|PETG Filament 1 kg (1.75 mm)",
+    "views": [
+      "card",
+      "front",
+      "top"
+    ]
+  }
+}

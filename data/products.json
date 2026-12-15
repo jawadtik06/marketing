@@ -1,6 +1,9 @@
 {
   "settings": {
     "currency": "$",
+    "rates": {
+      "MAD": 10
+    },
     "shippingFee": 6.5,
     "freeShippingOver": 60,
     "promoCode": "WAY10",
@@ -11,8 +14,8 @@
       "phone": "+212 5 37 00 00 00",
       "address": "Workshop 12, Avenue de France, Agdal, Rabat, Morocco",
       "hours": "Monday to Friday, 9:00 to 18:00",
-      "company": "3Dway SARL (fictional company for a course project)",
-      "host": "Your hosting provider, address and phone"
+      "company": "3Dway SARL (company being formed)",
+      "host": "Render Services, Inc., 525 Brannan Street, Suite 300, San Francisco, CA 94107, USA (render.com)"
     }
   },
   "categories": [

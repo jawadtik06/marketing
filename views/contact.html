@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
 {{>head}}
 </head>
@@ -7,31 +7,47 @@
 {{>header}}
 <main id="main">
   <div class="phead"><div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
-    <h1>Talk to a maker</h1>
-    <p>Questions about an order, a file that won't print, or which part fits your printer? Write to us.</p>
+    <nav class="crumbs" aria-label="[[Breadcrumb]]"><a href="/">[[Home]]</a><span aria-hidden="true">/</span><span aria-current="page">[[Contact]]</span></nav>
+    <h1>[[Talk to a maker]]</h1>
+    <p>[[Questions about an order, a file that won't print, or which part fits your printer? Write to us.]]</p>
   </div></div>
   <section><div class="wrap contact">
-    <form class="f card-form" data-api="/api/contact" data-ok="Message sent. We'll reply to your email soon." data-reset>
-      <h2>Send a message</h2>
-      <div class="two-in"><label>Name<input name="name" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label></div>
-      <label>Topic<select name="topic"><option>An order</option><option>A file or print problem</option><option>Printer part compatibility</option><option>Commercial license</option><option>Something else</option></select></label>
-      <label>Message<textarea name="message" rows="6" required minlength="10" maxlength="2000" placeholder="Include your order number if you have one."></textarea></label>
+    <form class="f card-form" data-api="/api/contact" data-ok="[[Message sent. We'll reply to your email soon.]]" data-reset>
+      <h2>[[Send a message]]</h2>
+      <div class="two-in"><label>[[Name]]<input name="name" autocomplete="name" required maxlength="80"></label><label>[[Email]]<input name="email" type="email" autocomplete="email" required maxlength="120"></label></div>
+      <label>[[Topic]]<select name="topic"><option>[[An order]]</option><option>[[A file or print problem]]</option><option>[[Printer part compatibility]]</option><option>[[Commercial license]]</option><option>[[Something else]]</option></select></label>
+      <label>[[Message]]<textarea name="message" rows="6" required minlength="10" maxlength="2000" placeholder="[[Include your order number if you have one.]]"></textarea></label>
       <div class="msg" role="status"></div>
-      <button class="btn">Send message</button>
-      <p class="note">We use your details only to answer this message. See our <a href="/privacy">privacy policy</a>.</p>
+      <button class="btn">[[Send message]]</button>
+      <p class="note">[[We use your details only to answer this message. See our <a href="/privacy">privacy policy</a>.]]</p>
     </form>
     <aside class="cinfo">
-      <h2>Other ways to reach us</h2>
+      <h2>[[Other ways to reach us]]</h2>
       <dl>
-        <dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
-        <dt>Phone</dt><dd><a href="tel:{{phoneHref}}">{{phone}}</a></dd>
-        <dt>Hours</dt><dd>{{hours}}</dd>
-        <dt>Workshop</dt><dd>{{address}}<br><span class="note">Order pickup by appointment.</span></dd>
+        <dt>[[Email]]</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
+        <dt>[[Phone]]</dt><dd><a href="tel:{{phoneHref}}"><bdi dir="ltr">{{phone}}</bdi></a></dd>
+        <dt>[[Hours]]</dt><dd>{{hours}}</dd>
+        <dt>[[Workshop]]</dt><dd>{{address}}<br><span class="note">[[Order pickup by appointment.]]</span></dd>
       </dl>
-      <div class="map"><iframe title="Map of the 3Dway workshop" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-6.8640%2C33.9890%2C-6.8420%2C34.0020&amp;layer=mapnik&amp;marker=33.9955%2C-6.8530"></iframe></div>
-      <a class="link" href="https://www.openstreetmap.org/?mlat=33.9955&amp;mlon=-6.8530#map=16/33.9955/-6.8530" rel="noopener">Get directions</a>
     </aside>
+  </div></section>
+  <section class="tight visit" aria-labelledby="visitT"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">[[Visit us]]</span><h2 id="visitT">[[How to get to the workshop]]</h2></div></div>
+    <div class="visitgrid">
+      <figure class="map" id="map">
+        <img src="/img/map-agdal-1280.webp" srcset="/img/map-agdal-640.webp 640w, /img/map-agdal-1280.webp 1280w" sizes="(max-width:960px) 100vw, 800px" width="1200" height="800" alt="[[Map of Agdal with the walking route from Rabat Agdal train station to the workshop on Avenue de France]]">
+        <button type="button" class="btn sm white" id="mapLive" data-src="https://www.openstreetmap.org/export/embed.html?bbox=-6.8588%2C33.9935%2C-6.8388%2C34.0030&amp;layer=mapnik&amp;marker=33.99769%2C-6.84781">[[Open the interactive map]]</button>
+        <figcaption>© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></figcaption>
+      </figure>
+      <div>
+        <ol class="route">
+          <li><b>[[By train]]</b><span>[[Rabat Agdal station, then 1.5 km on foot: about 20 minutes along the route on the map.]]</span></li>
+          <li><b>[[By tram]]</b><span>[[Stop "Agdal - Avenue de France", then about 2 minutes on foot.]]</span></li>
+          <li><b>[[By car]]</b><span>[[Enter "Avenue de France, Agdal" in your navigation app.]]</span></li>
+        </ol>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=33.99769,-6.84781" target="_blank" rel="noopener">[[Get directions]]</a>
+      </div>
+    </div>
   </div></section>
 </main>
 {{>footer}}
