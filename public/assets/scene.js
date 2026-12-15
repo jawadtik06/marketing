@@ -8,6 +8,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const $ = s => document.querySelector(s);
+const t = (s, v) => window.W3D.t(s, v);
+const RTL = document.documentElement.dir === 'rtl';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x) };
@@ -310,7 +312,7 @@ function lights(scene) {
 ---------------------------------------------------------------- */
 let webgl = false, renderer = null;
 try { const c = document.createElement('canvas'); webgl = !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { webgl = false }
-if (!webgl) console.warn('WebGL unavailable, using flat illustrations.');
+if (!webgl) console.warn('WebGL unavailable, using pre-rendered images.');
 if (webgl && $('#stage')) {
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }) } catch (e) { console.warn(e) }
 }
@@ -453,7 +455,7 @@ if (renderer) {
     mobile = w < 720;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
-    tableX = mobile ? 0 : w < 1100 ? 1.2 : 1.75;
+    tableX = (mobile ? 0 : w < 1100 ? 1.2 : 1.75) * (RTL ? -1 : 1); // the copy sits on the other side in Arabic
     dist = mobile ? 14 : w / h < 1.3 ? 10.5 : 9.2;
     targetY = mobile ? -.35 : 1.1;
   }
@@ -521,7 +523,7 @@ if (renderer) {
       scrubUI.thumb.style.bottom = pr * 100 + '%';
       scrubUI.n.textContent = n; scrubUI.h.textContent = (pr * MODEL_MM).toFixed(1);
       scrubUI.track.setAttribute('aria-valuenow', n);
-      scrubUI.track.setAttribute('aria-valuetext', `Layer ${n} of ${LAYERS}`);
+      scrubUI.track.setAttribute('aria-valuetext', t('Layer {n} of {total}', { n, total: LAYERS }));
     }
 
     // camera: slow orbit per story step + pointer parallax
@@ -536,6 +538,7 @@ if (renderer) {
 
     renderer.render(scene, camera);
   }
+  document.documentElement.classList.add('gl'); // hides the still image shown when WebGL is missing
   frame();
 }
 
@@ -555,9 +558,10 @@ if (webgl) {
   const cache = new Map();
   const VIEWS = { card: [.75, .52, 1.02], front: [0, .1, 1.04], top: [.25, 1.2, 1.0], bed: [.7, .5, 1.05] };
   const keyOf = (p, v) => `${p.id}|${p.shape}|${p.color}|${p.type}|${p.name}|${v}`;
-  function thumb(p, view = 'card') {
+  function thumb(p, view = 'card', px = 640) { // px > 640 is used by scripts/render-products.mjs
     if (!VIEWS[view]) view = 'card';
-    const k = keyOf(p, view);
+    const k = keyOf(p, view) + px;
+    if (tr.domElement.width !== px) tr.setSize(px, px, false);
     if (cache.has(k)) return cache.get(k);
     let url = null;
     try {
@@ -610,14 +614,14 @@ if (webgl) {
     VW.ctl.minDistance = VW.cam.position.distanceTo(c) * .45; VW.ctl.maxDistance = VW.cam.position.distanceTo(c) * 2.2;
     VW.ctl.update();
     el.appendChild(VW.r.domElement);
-    el.insertAdjacentHTML('beforeend', `<span class="vhint">Drag to turn it around</span>`);
+    el.insertAdjacentHTML('beforeend', `<span class="vhint">${t('Drag to turn it around')}</span>`);
 
     // digital files: preview the print layer by layer
     if (M.digital) {
       const layers = Math.round(M.height / 0.016);
-      el.insertAdjacentHTML('beforeend', `<div class="vctl"><label for="vl">Layers</label><input type="range" id="vl" min="0" max="${layers}" value="${layers}"><output id="vo">${layers} of ${layers}</output></div>`);
+      el.insertAdjacentHTML('beforeend', `<div class="vctl"><label for="vl">${t('Layers')}</label><input type="range" id="vl" min="0" max="${layers}" value="${layers}"><output id="vo">${t('{n} of {total}', { n: layers, total: layers })}</output></div>`);
       const inp = el.querySelector('#vl'), out = el.querySelector('#vo');
-      const set = (n, hot) => { M.shared.uPrint.value = n >= layers ? 1e4 : n * .016; M.shared.uHot.value = hot; inp.value = n; out.textContent = `${Math.round(n)} of ${layers}` };
+      const set = (n, hot) => { M.shared.uPrint.value = n >= layers ? 1e4 : n * .016; M.shared.uHot.value = hot; inp.value = n; out.textContent = t('{n} of {total}', { n: Math.round(n), total: layers }) };
       inp.addEventListener('input', () => { if (VW.tween) VW.tween.kill(); set(+inp.value, +inp.value < layers ? 1 : 0) });
       if (!REDUCE && window.gsap) {
         const st = { n: 0 };
